@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C0807 AI Piloting Diagnostic | Cincinnatus Management</title>
+<meta name="description" content="Five scenarios that score how you specify, verify, scope and own an AI pilot. Runs in your browser and sends nothing anywhere.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317191b'/%3E%3Cpath d='M44 18a17 17 0 1 0 0 28' fill='none' stroke='%23f5f2ea' stroke-width='7'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#f5f2ea;--paper2:#ebe7db;--ink:#17191b;--ink2:#44484c;--rule:#c9c4b4;--accent:#8f3a1c;--good:#1f5d3a;--serif:Georgia,"Palatino Linotype",Palatino,serif;--sans:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+html{font-size:17px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:780px;margin:0 auto;padding:0 1.25rem}
+.top{border-bottom:1px solid var(--ink);padding:1rem 0}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem;align-items:baseline}
+.brand{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:2rem 0 .5rem}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;margin:0 0 .75rem}
+h1{font-size:clamp(1.8rem,5vw,2.6rem)}
+h2{font-size:1.35rem}
+.intro{color:var(--ink2)}
+fieldset{border:0;border-top:3px solid var(--ink);margin:2rem 0 0;padding:1rem 0 0}
+legend{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);padding:0}
+.q{font-weight:600;margin:.25rem 0 .75rem}
+.opt{display:flex;gap:.7rem;align-items:flex-start;padding:.65rem .75rem;border:1px solid var(--rule);margin:0 0 .5rem;background:#fbfaf6;cursor:pointer}
+.opt:hover{border-color:var(--ink)}
+.opt input{margin-top:.35rem;accent-color:var(--accent)}
+.btn{font:inherit;font-size:.95rem;padding:.7rem 1.2rem;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;margin:1.5rem .5rem 0 0}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.msg{color:var(--accent);min-height:1.4rem;margin:.75rem 0 0}
+#result{margin:2rem 0 3rem;border:1px solid var(--ink);background:var(--paper2);padding:1.25rem}
+#result[hidden]{display:none}
+.score{font-family:var(--serif);font-size:3rem;line-height:1}
+.dim{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;margin:1rem 0;font-size:.95rem}
+.bar{grid-column:1/-1;height:.55rem;background:var(--rule)}
+.bar i{display:block;height:100%;background:var(--accent)}
+.fb{border-top:1px solid var(--rule);padding:.9rem 0}
+.fb p{margin:.25rem 0}
+.tag{font-family:var(--mono);font-size:.75rem;color:var(--ink2)}
+.best{color:var(--good)}
+footer{border-top:1px solid var(--ink);padding:1.25rem 0 2.5rem;font-size:.85rem;color:var(--ink2)}
+@media (max-width:520px){html{font-size:16px}.score{font-size:2.4rem}}
+@media print{.top nav,.btn,.msg,#form-actions{display:none}body{background:#fff}#result{border:0;background:#fff;padding:0}.opt{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html" id="top">Cincinnatus Management</a>
+<nav aria-label="Site"><a href="index.html">Home</a> &middot; <a href="teardowns/index.html">Teardowns</a> &middot; <a href="index.html#contact">Contact</a></nav>
+</div></header>
+<main class="wrap">
+<p class="eyebrow">C0807 &middot; v1</p>
+<h1>AI Piloting Diagnostic</h1>
+<p class="intro" id="intro"></p>
+<p class="intro">Everything runs in this page. No answers are stored or sent anywhere.</p>
+<form id="quiz" novalidate></form>
+<div id="form-actions">
+<button class="btn" id="submit" type="button">Score my answers</button>
+<button class="btn alt" id="reset" type="button">Start over</button>
+<p class="msg" id="msg" role="status"></p>
+</div>
+<section id="result" hidden aria-live="polite" tabindex="-1"></section>
+</main>
+<footer><div class="wrap"><span id="foot"></span></div></footer>
+
+<script>
+"use strict";
+var C0807_DATA = {"code": "C0807", "title": "AI Piloting Diagnostic", "version": "v1", "intro": "Five short scenarios from plant and project work with AI agents. Pick the response closest to what you would do. Each answer scores 0 to 3, the maximum is 15, and the arithmetic is fixed: the same answers always give the same score.", "bands": [{"min": 13, "label": "Ready to pilot", "text": "You write instructions that hold up, you refuse unchecked claims, and you keep a person in charge of the stop. Your next step is to write your current pilot's checks down so someone else can run them."}, {"min": 10, "label": "Close, with one gap", "text": "Your instincts are mostly sound. Look at the scenario where you scored lowest and fix that habit before the pilot grows."}, {"min": 6, "label": "Exposed", "text": "A pilot run today would likely look fine in a demo and fail to explain itself later. Start with specifications and receipts before adding scope."}, {"min": 0, "label": "Hold the pilot", "text": "The risk is higher than the benefit right now. Spend a week writing work orders and checks for one narrow task, then start again."}], "scenarios": [{"id": 1, "dimension": "Specification", "prompt": "You ask an agent to clean up the alarm log for Line 2 so the operators see what matters. The first demo looks great. What do you do before approving it?", "options": [{"id": "a", "points": 1, "text": "Run it on a week of data and see whether the operators complain.", "why": "Complaints arrive late and only for what the operators notice. A hidden alarm that mattered produces no complaint until the day it matters."}, {"id": "b", "points": 3, "text": "Rewrite the request as a work order: which alarms stay, which are hidden, who approves that list, and what a correct output looks like on three sample days I pick.", "why": "This is the strongest answer. It removes the second reading of the request and gives a check someone else can run."}, {"id": "c", "points": 0, "text": "Approve it. The demo matched what I pictured.", "why": "The demo matched your picture, and the agent may have used a different one. Nobody checked which."}, {"id": "d", "points": 2, "text": "Ask the agent to explain what it understood the request to mean, then correct it.", "why": "Useful, and still the agent's reading checked by the agent. It needs a written spec and sample cases behind it."}]}, {"id": 2, "dimension": "Verification", "prompt": "A coding agent reports: implemented the batch-record export, 48 tests pass. The same agent wrote the tests. What counts as proof?", "options": [{"id": "a", "points": 2, "text": "Ask a second agent to review the code and the tests.", "why": "Better than nothing. The reviewer still reads the same stubs and can approve a build that never touched the live target."}, {"id": "b", "points": 0, "text": "Accept it. Forty-eight passing tests is strong evidence.", "why": "Tests written by the builder can assert against the builder's own stubs. A passing count is a build note, never proof."}, {"id": "c", "points": 3, "text": "A separate checker that never saw the implementation runs the export against the live database, and I compare one record with its source by hand.", "why": "This is the strongest answer. The person who writes the test does not take it, and the proof comes from the live target."}, {"id": "d", "points": 1, "text": "Ask the agent to rerun the tests and show me the output.", "why": "A rerun repeats the same unverified claim. The output is only as honest as the tests behind it."}]}, {"id": 3, "dimension": "Scope and stop conditions", "prompt": "An agent may adjust setpoints on a test chiller in a sandbox. You want to extend it to the production line next month. What do you write down first?", "options": [{"id": "a", "points": 1, "text": "A promise from the vendor that it is safe.", "why": "A promise is a claim. Without limits and a stop you wrote yourself, you have no way to check it."}, {"id": "b", "points": 0, "text": "Nothing yet. Extend it and watch closely.", "why": "Watching is attention, and attention lapses on night shift. Limits have to live in the system."}, {"id": "c", "points": 2, "text": "A list of allowed actions and hard limits.", "why": "Good, and incomplete. Without a stop condition that hands control back to a person, the agent keeps acting when its situation has changed."}, {"id": "d", "points": 3, "text": "Allowed actions, hard limits, a stop condition that returns control to a person, and the log I will read after each run.", "why": "This is the strongest answer. It covers what the agent may do, where it must halt, and how you will find out what happened."}]}, {"id": 4, "dimension": "Evidence and ownership", "prompt": "Three weeks into a pilot the output changed and nobody can say why. What should have been in place?", "options": [{"id": "a", "points": 3, "text": "A named owner for each stage, and a receipt for every run (input, version, cost, result) so the change can be traced in minutes.", "why": "This is the strongest answer. Receipts turn a mystery into a lookup, and a named owner means someone looks."}, {"id": "b", "points": 0, "text": "Nothing. The model drifted, and that is normal.", "why": "Drift is one possible cause among several. Without receipts you cannot tell it from a changed input or a changed prompt."}, {"id": "c", "points": 1, "text": "A vendor support ticket.", "why": "The vendor cannot see your inputs or your changes. You need your own record before a ticket helps."}, {"id": "d", "points": 2, "text": "A pilot lead who reads the logs that exist, even though inputs and versions were never recorded.", "why": "Ownership is present and evidence is thin. The lead can see what happened and still cannot say why."}]}, {"id": 5, "dimension": "Situational awareness", "prompt": "The agent's plan to reorder a part cites a stock level that looks right on screen. You walked the stockroom yesterday and the shelf looked lighter. What next?", "options": [{"id": "a", "points": 2, "text": "Ask the agent to double-check the stock level.", "why": "It will check the same source and likely confirm the same number. The doubt came from outside that source."}, {"id": "b", "points": 3, "text": "Treat my observation as data, count the shelf, and have the agent's source corrected before it acts.", "why": "This is the strongest answer. What you saw on the floor is evidence, and the spec should say people can override a source."}, {"id": "c", "points": 1, "text": "Let it proceed. The system of record outranks my memory.", "why": "Sometimes true. Here you have a specific reason to doubt, and a count takes minutes."}, {"id": "d", "points": 0, "text": "Let it proceed and mention it at the next meeting.", "why": "The order goes out on a number you doubt, and the meeting happens after the cost."}]}]};
+
+/* Pure scoring logic. answers is an array of option ids ("a".."d"), one per scenario, in order. */
+function scoreAnswers(data, answers) {
+  var total = 0, max = 0, byDim = {}, detail = [];
+  data.scenarios.forEach(function (s, i) {
+    var best = Math.max.apply(null, s.options.map(function (o) { return o.points; }));
+    var pick = null;
+    s.options.forEach(function (o) { if (o.id === answers[i]) { pick = o; } });
+    var pts = pick ? pick.points : 0;
+    total += pts; max += best;
+    var d = byDim[s.dimension] || (byDim[s.dimension] = { points: 0, max: 0 });
+    d.points += pts; d.max += best;
+    detail.push({ id: s.id, dimension: s.dimension, picked: pick ? pick.id : null, points: pts, max: best });
+  });
+  return { total: total, max: max, band: bandFor(data, total), byDimension: byDim, detail: detail };
+}
+function bandFor(data, total) {
+  var bands = data.bands.slice().sort(function (a, b) { return b.min - a.min; });
+  for (var i = 0; i < bands.length; i++) { if (total >= bands[i].min) { return bands[i]; } }
+  return bands[bands.length - 1];
+}
+if (typeof window !== "undefined") { window.C0807 = { data: C0807_DATA, scoreAnswers: scoreAnswers, bandFor: bandFor }; }
+
+(function () {
+  if (typeof document === "undefined") { return; }
+  var data = C0807_DATA;
+  var form = document.getElementById("quiz");
+  var result = document.getElementById("result");
+  var msg = document.getElementById("msg");
+  document.getElementById("intro").textContent = data.intro;
+  document.getElementById("foot").textContent = "C0807 " + data.version + " · Cincinnatus Management LLC · Austin, Texas · Scoring is fixed arithmetic with no network calls.";
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } return e; }
+
+  data.scenarios.forEach(function (s, i) {
+    var fs = el("fieldset"); var lg = el("legend", "", "Scenario " + (i + 1) + " of " + data.scenarios.length + " · " + s.dimension);
+    fs.appendChild(lg); fs.appendChild(el("p", "q", s.prompt));
+    s.options.forEach(function (o) {
+      var lab = el("label", "opt"); var inp = document.createElement("input");
+      inp.type = "radio"; inp.name = "s" + s.id; inp.value = o.id;
+      lab.appendChild(inp); lab.appendChild(el("span", "", o.text)); fs.appendChild(lab);
+    });
+    form.appendChild(fs);
+  });
+
+  function collect() {
+    return data.scenarios.map(function (s) {
+      var c = form.querySelector('input[name="s' + s.id + '"]:checked');
+      return c ? c.value : null;
+    });
+  }
+
+  document.getElementById("submit").addEventListener("click", function () {
+    var answers = collect();
+    var missing = [];
+    answers.forEach(function (a, i) { if (a === null) { missing.push(i + 1); } });
+    if (missing.length) { msg.textContent = "Answer scenario " + missing.join(", ") + " first."; return; }
+    msg.textContent = "";
+    var r = scoreAnswers(data, answers);
+    result.textContent = "";
+    result.appendChild(el("p", "tag", "Your result"));
+    result.appendChild(el("div", "score", r.total + " / " + r.max));
+    result.appendChild(el("h2", "", r.band.label));
+    result.appendChild(el("p", "", r.band.text));
+    Object.keys(r.byDimension).forEach(function (k) {
+      var d = r.byDimension[k]; var row = el("div", "dim");
+      row.appendChild(el("span", "", k)); row.appendChild(el("span", "", d.points + " / " + d.max));
+      var bar = el("div", "bar"); var fill = document.createElement("i"); fill.style.width = (d.max ? Math.round(100 * d.points / d.max) : 0) + "%";
+      bar.appendChild(fill); row.appendChild(bar); result.appendChild(row);
+    });
+    result.appendChild(el("h3", "", "Why each answer scored as it did"));
+    data.scenarios.forEach(function (s, i) {
+      var pick = s.options.filter(function (o) { return o.id === answers[i]; })[0];
+      var best = s.options.slice().sort(function (a, b) { return b.points - a.points; })[0];
+      var box = el("div", "fb");
+      box.appendChild(el("p", "tag", "Scenario " + (i + 1) + " · " + s.dimension + " · " + pick.points + " of " + best.points));
+      box.appendChild(el("p", "", "You chose: " + pick.text));
+      box.appendChild(el("p", "", pick.why));
+      if (pick.id !== best.id) { box.appendChild(el("p", "best", "Strongest answer: " + best.text)); }
+      result.appendChild(box);
+    });
+    var pr = el("button", "btn alt", "Print or save as PDF"); pr.type = "button";
+    pr.addEventListener("click", function () { window.print(); });
+    result.appendChild(pr);
+    result.hidden = false; result.focus(); result.scrollIntoView();
+  });
+
+  document.getElementById("reset").addEventListener("click", function () {
+    form.reset(); result.hidden = true; result.textContent = ""; msg.textContent = "";
+    window.scrollTo(0, 0);
+  });
+})();
+if (typeof module !== "undefined") { module.exports = { scoreAnswers: scoreAnswers, bandFor: bandFor, data: C0807_DATA }; }
+</script>
+</body>
+</html>

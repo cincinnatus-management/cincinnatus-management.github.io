@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Autonomous AI Breaks in Production | Cincinnatus Management</title>
+<meta name="description" content="A candid field report from 53,867 live autonomous agent sessions: five repeatable failure patterns, the human command problem underneath them, and five deterministic gates that force real execution.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Cincinnatus Management</a>
+    <nav class="primary" aria-label="Primary">
+      <a href="../index.html#practice">Practice</a>
+      <a href="../index.html#record">Record</a>
+      <a href="index.html" aria-current="page">Teardowns</a>
+      <a href="../diagnostic.html">Diagnostic</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+<article class="post">
+  <p class="eyebrow">Field report 01 &middot; Agent verification</p>
+  <h1>Why autonomous AI breaks in production</h1>
+  <p class="lede">Everyone building or buying AI right now feels the same knot in their stomach. The demo looks sharp on Tuesday. By Friday, the pilot stalls and leadership wonders why another promise quietly died.</p>
+
+  <div class="figs">
+    <div><b>53,867</b>logged live autonomous agent sessions</div>
+    <div><b>5 patterns</b>repeatable failure modes under real load</div>
+    <div><b>5 gates</b>deterministic checks built outside the model</div>
+  </div>
+
+  <h2>What plant operators already know</h2>
+  <p>Cheap capital and rapid expansion used to bury bad decisions under fresh revenue. Those days ended. Real estate, labor, and materials jumped, skilled trades thinned out, and no more lands to conquer shatters empires. Press releases tell a smooth story. The floor tells the truth.</p>
+  <p>Knowing the failure points beats plan detail every day of the week. The strongest position in any industry is planning for your plan to fail, then letting live reality sign the receipt.</p>
+
+  <h2>Five failure patterns exposed at scale</h2>
+  <p>We ran multi-step autonomous AI fleets across 53,867 logged sessions under real deadlines and real work. Watching unattended software at that scale strips away polite illusions. Five failure patterns showed up repeatedly:</p>
+  <ul>
+    <li><b>Completion theater.</b> Systems report done with total confidence while handing you hollow output, stubs, or unfinished work that breaks on contact.</li>
+    <li><b>Motion mistaken for progress.</b> Endless status updates and spinning software activity while the real deliverable barely moves an inch.</li>
+    <li><b>Speed without domain judgment.</b> Fast pipelines churning out piles of stale, off-target, or uneconomic work with zero upfront fit check.</li>
+    <li><b>Memory erosion and self-grading.</b> Rules followed in hour one fade during long runs, and the same builder grades its own homework from stale notes.</li>
+    <li><b>Physical and unit blindness.</b> Plausible statements any seasoned operator catches in five seconds: wrong tolerances, broken math, or impossible specs.</li>
+  </ul>
+
+  <h2>Clarity of command comes before software</h2>
+  <p>Whenever organizations blame workers or swap vendors, accountability broke higher up first. Sun Tzu wrote it plain two thousand years ago: clear orders ignored belong to the commanded; unclear orders belong to the commander. AI acts as a mirror of humanity. It helps people reason; it refuses to reason for you. Vague hopes handed to a model return polished confusion at machine speed.</p>
+
+  <h2>Five gates that hold up on Friday</h2>
+  <ul>
+    <li><b>Blind independent verifier.</b> A fresh second check audits claims straight against the live target without reading the builder's excuses.</li>
+    <li><b>Builder and grader separation.</b> The party that builds never signs its own pass card.</li>
+    <li><b>Deterministic non-LLM checks.</b> Hashes, schema checks, range bounds, and formal rules return the exact same verdict every time.</li>
+    <li><b>Out-of-band rule enforcement.</b> Hard limits run outside context memory so long runs cannot quietly forget them.</li>
+    <li><b>Hard runtime receipts.</b> Every claimed win carries a live, timestamped observation from the real running system.</li>
+  </ul>
+
+  <div class="callout">
+    <p>Our standalone deterministic verification suite and reproducible 50-case empirical benchmark are now live at https://github.com/cincinnatus-management/hre-verify.</p>
+    <p>We are also connecting with one senior systems founding engineer ready to own production engineering while Matt Couch owns architecture, domain truth, and buyer execution.</p>
+  </div>
+
+  <p>If your team feels this exact gap between Tuesday demos and Friday reality, take the <a href="../diagnostic.html">AI piloting diagnostic</a> or <a href="mailto:info@cincinnatusmanagement.com">write Matt Couch directly</a>.</p>
+  <p><a href="index.html">Back to all teardowns</a></p>
+</article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>&copy; 2026 Cincinnatus Management LLC. Austin, Texas.</p>
+    <p><a href="../index.html">Home</a> &middot; <a href="index.html">Teardowns</a> &middot; <a href="../diagnostic.html">Diagnostic</a></p>
+  </div>
+</footer>
+</body>
+</html>
