@@ -16,8 +16,9 @@ html { font-size: 17px; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
   font-family: var(--sans); line-height: 1.6;
+  overflow-x: hidden;
 }
-a { color: var(--accent); text-underline-offset: 3px; }
+a { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
 a:hover { color: var(--ink); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: .5rem 1rem; z-index: 10; }
@@ -31,7 +32,7 @@ nav.primary { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; font-size: .92
 nav.primary a { color: var(--ink-2); text-decoration: none; padding: .2rem 0; border-bottom: 2px solid transparent; }
 nav.primary a:hover, nav.primary a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
 
-.eyebrow { font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 1rem; }
+.section-tag { font-family: var(--mono); font-size: .78rem; letter-spacing: .04em; color: var(--accent); margin: 0 0 .75rem; }
 h1, h2, h3 { font-family: var(--serif); line-height: 1.15; font-weight: 700; margin: 0 0 1rem; }
 h1 { font-size: clamp(2rem, 5vw, 3.4rem); max-width: 18ch; }
 h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
@@ -68,7 +69,7 @@ table.plain th { font-family: var(--mono); font-size: .75rem; letter-spacing: .0
 article.post { padding: 3.5rem 0 4rem; }
 article.post p, article.post li { max-width: var(--measure); }
 article.post h2 { margin-top: 2.2rem; }
-.callout { border-left: 4px solid var(--accent); background: var(--paper-2); padding: 1rem 1.25rem; margin: 1.5rem 0; max-width: var(--measure); }
+.callout { border: 1px solid var(--ink); border-top: 3px solid var(--accent); background: var(--paper-2); padding: 1rem 1.25rem; margin: 1.5rem 0; max-width: var(--measure); }
 .callout p:last-child { margin-bottom: 0; }
 .figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0; }
 .figs div { border: 1px solid var(--ink); padding: 1rem; background: var(--paper-2); }
@@ -87,7 +88,7 @@ footer.site p { margin: 0; max-width: none; }
   .receipts li:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
   table.plain { display: block; overflow-x: auto; }
 }
-@media (max-width: 420px) {
+@media (max-width: 560px) {
   .receipts { grid-template-columns: 1fr; }
   .receipts li { border-right: 0; border-bottom: 1px solid var(--rule); }
   .receipts li:last-child { border-bottom: 0; }

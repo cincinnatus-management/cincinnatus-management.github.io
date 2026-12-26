@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command Clarity and Blind Verification | Cincinnatus Management</title>
+<meta name="description" content="Field report 02: why the crew that brews the batch never signs the lab release, and why unclear orders break factories and AI from the top down.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cincinnatus Management">
+<meta property="og:title" content="Command Clarity and Blind Verification | Field Report 02">
+<meta property="og:description" content="Why builder-checker separation and unambiguous work orders prevent silent failures in manufacturing plants and AI agent fleets.">
+<meta property="og:url" content="https://cincinnatusmanagement.com/teardowns/command-clarity-02.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Command Clarity and Blind Verification | Field Report 02">
+<meta name="twitter:description" content="Why the builder can never sign its own release card in a plant or inside an AI runtime.">
+<link rel="canonical" href="https://cincinnatusmanagement.com/teardowns/command-clarity-02.html">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Cincinnatus Management</a>
+    <nav class="primary" aria-label="Primary">
+      <a href="../index.html#practice">Practice</a>
+      <a href="../index.html#record">Record</a>
+      <a href="../index.html#proof">Proof Pack</a>
+      <a href="index.html" aria-current="page">Teardowns</a>
+      <a href="../diagnostic.html">Diagnostic</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+<article class="post">
+  <p class="section-tag">Field report 02 &middot; Command clarity</p>
+  <h1>Command clarity and blind verification</h1>
+  <p class="lede">Blaming operators hides unclear expectations at the top. When instructions allow two readings, schedule pressure always picks the cheaper shortcut, on a plant floor and inside an AI agent loop.</p>
+
+  <h2>Sun Tzu in the control room</h2>
+  <p>Sun Tzu wrote the rule plain two thousand years ago: when an order is clear and ignored, the fault belongs to the commanded; when an order is vague, the fault belongs to the commander. Most stalled AI pilots fail that test before a single prompt runs.</p>
+  <p>Leadership hands an engineering team or vendor a loose wish list wrapped in polite management phrases. The model returns fluent confidence at machine speed, and three weeks later nobody can explain why the schedule, maintenance ticket, or compliance draft drifted off spec.</p>
+
+  <h2>Why the brewer never signs the lab release</h2>
+  <p>Fifteen years of 24/7 production taught the second half of the rule the hard way. The crew that brews the batch never signs the quality release, because human pride and tight delivery windows bend judgment when a shift runs late.</p>
+  <p>Software teams make that exact mistake when an AI builder writes both the implementation and the tests, then reports "all tests green." A unit test asserting against the builder's own stub is a build note, never operational proof. When a fresh independent verifier checks the live database, controller state, or deployed endpoint without reading the builder's excuses, fake wins collapse in seconds.</p>
+
+  <h2>How we enforce it in code</h2>
+  <ul>
+    <li><b>Written work orders before execution.</b> Every agent run starts with explicit acceptance targets, allowed actions, and stop conditions.</li>
+    <li><b>Proxy vs live surface separation.</b> File reads and unit tests never close a claim about a live web page, running service, or production database.</li>
+    <li><b>Deterministic non-LLM grading.</b> Open-source <a href="https://github.com/cincinnatus-management/hre-verify">hre-verify v0.1.1</a> checks claims outside the language model in 0.41 ms median with zero LLM calls and reproducible SHA-256 receipts.</li>
+  </ul>
+
+  <div class="callout">
+    <p>That separation adds deliberate friction before every ship. Friction upfront beats apologizing to a plant manager, an operating partner, or a customer after a bad release hits the floor.</p>
+  </div>
+
+  <p>Test your own team's verification habits with the <a href="../diagnostic.html">10-minute C0807 AI Piloting Diagnostic</a>, inspect <a href="https://github.com/cincinnatus-management/hre-verify">hre-verify on GitHub</a>, or <a href="mailto:info@cincinnatusmanagement.com">email Matt Couch directly</a>.</p>
+  <p><a href="agent-verification-01.html">Read Teardown 01</a> &middot; <a href="cheap-growth-03.html">Read Teardown 03</a> &middot; <a href="index.html">All teardowns</a></p>
+</article>
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>&copy; 2026 Cincinnatus Management LLC. 12060 Trotwood Dr, Austin, TX 78753.</p>
+    <p><a href="../index.html">Home</a> &middot; <a href="index.html">Teardowns</a> &middot; <a href="../diagnostic.html">Diagnostic</a> &middot; <a href="https://www.linkedin.com/in/matt-couch-4657163b/">LinkedIn</a> &middot; <a href="mailto:info@cincinnatusmanagement.com">Email</a></p>
+  </div>
+</footer>
+</body>
+</html>
