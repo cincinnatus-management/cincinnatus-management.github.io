@@ -203,6 +203,11 @@ p {
   align-items: start;
 }
 
+.hero-grid > *,
+.two-col > * {
+  min-width: 0;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -272,12 +277,16 @@ p {
   border-radius: var(--radius-card);
   overflow: hidden;
   border: 1px solid #1e293b;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .terminal-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 0.25rem 0.75rem;
   padding: 0.6rem 1rem;
   background: #1e293b;
   font-family: var(--font-mono);
@@ -289,8 +298,9 @@ p {
   margin: 0;
   padding: 1rem 1.1rem;
   overflow-x: auto;
+  max-width: 100%;
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.78rem;
   line-height: 1.5;
   color: var(--code-ink);
 }
@@ -301,6 +311,7 @@ pre.code-block {
   padding: 1rem 1.1rem;
   border-radius: var(--radius-card);
   overflow-x: auto;
+  max-width: 100%;
   font-family: var(--font-mono);
   font-size: 0.825rem;
   line-height: 1.5;
