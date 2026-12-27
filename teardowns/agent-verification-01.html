@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why Autonomous AI Breaks in Production | Cincinnatus Management</title>
-<meta name="description" content="Field report from 53,867 live autonomous agent sessions and our 50-case empirical benchmark: five repeatable failure modes, honest strict vs format-adjusted scores, and five deterministic gates.">
+<meta name="description" content="Engineering report from 53,867 live agent sessions and the 50-case hre-verify v0.2.0 benchmark: five failure modes, strict vs semantic scores, and runnable checks.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Cincinnatus Management">
-<meta property="og:title" content="Why Autonomous AI Breaks in Production | Field Report 01">
-<meta property="og:description" content="Five failure modes across 53,867 live agent sessions plus honest strict vs format-adjusted 50-case benchmark results (hre-verify v0.1.2).">
+<meta property="og:title" content="Why Autonomous AI Breaks in Production | Cincinnatus Management">
+<meta property="og:description" content="Five recurring failure modes and reproducible 50-case benchmark results from hre-verify v0.2.0.">
 <meta property="og:url" content="https://cincinnatusmanagement.com/teardowns/agent-verification-01.html">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Why Autonomous AI Breaks in Production | Field Report 01">
-<meta name="twitter:description" content="53,867 live agent sessions and 50-case empirical benchmark receipts: 50/50 at 0.41 ms vs 37-38/50 strict (44-48/50 semantic) on hosted LLM arms.">
+<meta name="twitter:title" content="Why Autonomous AI Breaks in Production | Cincinnatus Management">
+<meta name="twitter:description" content="50/50 deterministic accuracy at 0.41 ms median vs 37-38/50 strict on hosted LLM arms.">
 <link rel="canonical" href="https://cincinnatusmanagement.com/teardowns/agent-verification-01.html">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -22,13 +22,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="../index.html">Cincinnatus Management</a>
+    <a class="brand" href="../index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" fill="#0f172a"/>
+        <path d="M15.5 8.5a5 5 0 1 0 0 7" fill="none" stroke="#f8fafc" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="16.2" cy="12" r="1.5" fill="#3b82f6"/>
+      </svg>
+      <span>Cincinnatus Management</span>
+    </a>
     <nav class="primary" aria-label="Primary">
-      <a href="../index.html#practice">Practice</a>
+      <a href="../index.html#software">Software</a>
       <a href="../index.html#record">Record</a>
-      <a href="../index.html#proof">Proof Pack</a>
-      <a href="index.html" aria-current="page">Teardowns</a>
-      <a href="../diagnostic.html">Diagnostic</a>
+      <a href="../index.html#practice">Practice</a>
+      <a href="../index.html#proof">Documents</a>
+      <a href="index.html" aria-current="page">Reports</a>
+      <a href="../diagnostic.html">Policy Sandbox</a>
       <a href="../index.html#contact">Contact</a>
     </nav>
   </div>
@@ -36,98 +44,125 @@
 
 <main id="main">
 <div class="wrap">
-<article class="post">
-  <p class="section-tag">Field report 01 &middot; Agent verification</p>
+<article class="report">
   <h1>Why autonomous AI breaks in production</h1>
-  <p class="lede">Talk privately with any plant director, engineering VP, or operating partner and you hear the same exhaustion. Someone buys a polished AI pilot, the workshop shines, and two weeks later the crew quietly stops using it because one silent mistake wipes out trust faster than ten good runs rebuild it.</p>
+  <p class="report-meta">Technical report based on 53,867 logged agent sessions and Wave 2 benchmark receipt <code>11222670...3b65</code>.</p>
+  <p class="lede">AI pilots rarely fail during the sales demo. They fail during week two when one unverified output slips past review and breaks trust across the team that has to clean it up.</p>
 
-  <div class="figs">
-    <div><b>53,867</b>logged live autonomous agent sessions</div>
-    <div><b>0.41 ms</b>deterministic median check (9,300x-29,000x faster)</div>
-    <div><b>50 / 50</b>strict and semantic benchmark accuracy (0 LLM calls)</div>
+  <h2>Five failure modes observed across 53,867 sessions</h2>
+  <div class="table-scroll">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Failure Mode</th>
+          <th>What Goes Wrong</th>
+          <th>Deterministic Fix</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Proxy-based completion</td>
+          <td>An agent reports a live web page or service finished after running only local unit tests or file reads.</td>
+          <td>Run <code>hre-verify gate</code> so live-surface claims require an observation from that actual surface.</td>
+        </tr>
+        <tr>
+          <td>Busy logs with zero delta</td>
+          <td>Status messages pile up and compute burns while the real file, database row, or ticket never changes.</td>
+          <td>Check the concrete target state (HTTP status, database row, file output) directly.</td>
+        </tr>
+        <tr>
+          <td>Missing upfront triage</td>
+          <td>High-speed loops draft piles of stale or off-target items with no eligibility filter ahead of them.</td>
+          <td>Apply deterministic scope and fit gates before drafting or sending anything.</td>
+        </tr>
+        <tr>
+          <td>Constraint drift and self-review</td>
+          <td>Rules respected on turn 1 vanish by turn 40 while the same builder signs off on its own work.</td>
+          <td>Keep hard rules in code outside prompt context and separate builder from checker.</td>
+        </tr>
+        <tr>
+          <td>Tolerance and unit errors</td>
+          <td>Answers drop units, ignore conflicting records, or flatten missing evidence into a single confident guess.</td>
+          <td>Run explicit non-LLM checks against primary records and keep contradictions visible.</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 
-  <h2>What plant operators already know</h2>
-  <p>Cheap debt and rapid expansion used to bury bad decisions under fresh revenue. That cushion vanished. Steel, labor, power, and floor space cost more every quarter while seasoned trades retire faster than replacements arrive. Press releases tell a smooth story. The floor tells the truth.</p>
-  <p>Mapping failure points before launch beats thick plan binders every week of the year. The strongest posture in any plant or software rollout is planning for your first assumption to fail, then letting live reality sign the receipt.</p>
+  <h2>50-case empirical benchmark</h2>
+  <p>We published <a href="https://github.com/cincinnatus-management/hre-verify">hre-verify v0.2.0</a> (Apache-2.0, zero third-party runtime packages, 55 tests passing with <code>-W error</code>) with a reproducible 50-case suite covering conflicting sources, belief intervals, defeasible defaults, policy norm conflicts, and causal/Pareto problems.</p>
 
-  <h2>Five failure patterns exposed at scale</h2>
-  <p>We ran multi-step autonomous AI fleets across 53,867 logged sessions against live deadlines and real work. Watching unattended software at that scale strips away polite excuses. Five structural breakdowns appeared repeatedly:</p>
-  <ul>
-    <li><b>Completion theater.</b> Systems report done with crisp confidence while leaving stubbed code, broken links, or unverified records behind.</li>
-    <li><b>Motion without movement.</b> Busy status messages and heavy compute burn while the actual ship date or deliverable stays frozen.</li>
-    <li><b>Speed without domain triage.</b> Fast loops churning out stacks of stale, off-target, or uneconomic output with zero upfront eligibility filter.</li>
-    <li><b>Rule drift and self-review.</b> Hard constraints honored in turn one vanish by turn forty, while the generator certifies its own work off stale notes.</li>
-    <li><b>Physical and unit blindness.</b> Fluent claims a floor lead rejects in five seconds: broken tolerances, dropped units, ignored contradictions, or missing base rates.</li>
-  </ul>
-
-  <h2>Empirical benchmark: strict contracts vs semantic accuracy</h2>
-  <p>We published <a href="https://github.com/cincinnatus-management/hre-verify">hre-verify v0.1.2</a> (Apache-2.0, pure Python standard library, 50 public tests passing with 0 warnings; 821 scoped tests in our full engine) with a reproducible 50-case benchmark across five formal verification categories. We report BOTH strict machine-contract accuracy and format-adjusted semantic accuracy from the saved raw responses (receipt SHA-256 <code>11222670...3b65</code>):</p>
-
-  <table class="plain">
-    <thead>
-      <tr>
-        <th>Evaluated Arm</th>
-        <th>Strict Contract</th>
-        <th>Format-Adjusted</th>
-        <th>Genuine Formal Errors</th>
-        <th>Median Latency</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><code>hre_deterministic</code> (0 LLM calls)</td>
-        <td>50/50 (100.0%)</td>
-        <td>50/50 (100.0%)</td>
-        <td>0 (SHA-256 receipts)</td>
-        <td>0.41 ms (baseline)</td>
-      </tr>
-      <tr>
-        <td>Hosted LLM Arm A</td>
-        <td>37/50 (74.0%)</td>
-        <td>44/50 (88.0%)</td>
-        <td>6 (W02, W03, W06, N03, N07, C09) + 7 enum drift</td>
-        <td>3,827 ms (~9,300x slower)</td>
-      </tr>
-      <tr>
-        <td>Hosted LLM Arm B</td>
-        <td>38/50 (76.0%)</td>
-        <td>48/50 (96.0%)</td>
-        <td>1 clear (D07) + 1 modality miss (N10) + 10 enum drift</td>
-        <td>11,961 ms (~29,000x slower)</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <p>Why publish both numbers openly: prompts for cases N01-N10 and C09-C10 omitted the exact enum token list, so 7 misses on Arm A and 10 misses on Arm B reflected synonym or schema drift (such as <code>OBLIGATORY</code> instead of <code>OBLIGATED</code>, or conflict objects instead of act-name lists). Even after forgiving every formatting miss, Arm A still made 6 genuine formal reasoning errors and Arm B still collapsed explicit ignorance on D07. In production pipelines, 24%-26% strict JSON contract breakage crashes downstream automation while running 9,300x-29,000x slower per check.</p>
-
-  <h2>Clarity of command comes before software</h2>
-  <p>Whenever organizations blame crews or swap vendors, accountability usually cracked higher up first. Sun Tzu stated it plainly: clear orders ignored belong to the crew; unclear orders belong to command. AI amplifies whatever discipline stands behind it. It helps people reason, and it refuses to reason for them.</p>
-
-  <h2>Five gates that hold up on live shifts</h2>
-  <ul>
-    <li><b>Blind independent verifier.</b> A fresh second check audits claims straight against the live target without reading the builder's summary.</li>
-    <li><b>Strict builder-checker separation.</b> The worker producing output never signs its own release card.</li>
-    <li><b>Deterministic formal checks.</b> Pure-stdlib solvers, hashes, schema checks, and live state queries return identical verdicts every run.</li>
-    <li><b>Out-of-band rule enforcement.</b> Hard operational limits run outside model context so long runs cannot quietly drop them.</li>
-    <li><b>Timestamped runtime receipts.</b> Every closed milestone carries SHA-256 proof from the live running system.</li>
-  </ul>
-
-  <div class="callout">
-    <p>Inspect and run the standalone deterministic verification suite in one command at <a href="https://github.com/cincinnatus-management/hre-verify">github.com/cincinnatus-management/hre-verify</a> (v0.1.2, Apache-2.0) or <a href="../docs/Cincinnatus_Forensic_Teardown_01_Agent_Verification.pdf">download this teardown as a 2-page PDF</a>.</p>
-    <p>We are also connecting with one senior systems founding engineer ready to own production engineering while Matt Couch owns architecture, domain truth, and buyer execution.</p>
+  <div class="table-scroll">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Arm</th>
+          <th>Strict Contract</th>
+          <th>Format-Adjusted</th>
+          <th>Genuine Logic Errors</th>
+          <th>Median Latency</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>hre_deterministic</code> (0 LLM calls)</td>
+          <td>50/50 (100.0%)</td>
+          <td>50/50 (100.0%)</td>
+          <td>0</td>
+          <td>0.41 ms</td>
+        </tr>
+        <tr>
+          <td>Hosted LLM Arm A</td>
+          <td>37/50 (74.0%)</td>
+          <td>44/50 (88.0%)</td>
+          <td>6 (W02, W03, W06, N03, N07, C09) + 7 enum drift</td>
+          <td>3,827 ms</td>
+        </tr>
+        <tr>
+          <td>Hosted LLM Arm B</td>
+          <td>38/50 (76.0%)</td>
+          <td>48/50 (96.0%)</td>
+          <td>1 clear (D07) + 1 modality miss (N10) + 10 enum drift</td>
+          <td>11,961 ms</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 
-  <p>Score your current AI pilot in ten minutes with the <a href="../diagnostic.html">C0807 AI Piloting Diagnostic</a>, download the <a href="../docs/Cincinnatus_30_Day_Plant_and_AI_Reality_Audit_Offer.pdf">30-Day Audit Offer PDF</a>, or <a href="mailto:info@cincinnatusmanagement.com">email Matt Couch directly</a> (or call <a href="tel:+18143860413">(814) 386-0413</a>).</p>
-  <p><a href="command-clarity-02.html">Read Teardown 02: Command clarity</a> &middot; <a href="index.html">Back to all teardowns</a></p>
+  <p>Prompts for cases N01 through N10 and C09 through C10 did not list every enum spelling verbatim, so 7 misses on Arm A and 10 misses on Arm B reflect synonym or schema drift (such as returning <code>OBLIGATORY</code> instead of <code>OBLIGATED</code>). Publishing both columns lets engineers distinguish strict JSON breakage (24% to 26%) from formal reasoning errors.</p>
+
+  <h2>Reproduce the gate in one command</h2>
+  <pre class="code-block"><code>$ hre-verify gate -i examples/agent_completion_gate.json --strict
+{
+  "verdict": "BLOCKED",
+  "may_stop": false,
+  "open": [
+    {
+      "kind": "live",
+      "sentence": "The checkout page at https://shop.example.com/checkout is live and fixed.",
+      "surface": "web",
+      "target": "https://shop.example.com/checkout",
+      "needs": "load the page itself (browser or HTTP fetch of the URL)..."
+    }
+  ],
+  "engine_version": "0.2.0",
+  "llm_calls": 0,
+  "receipt_sha256": "9be3920e3cfc3e63a2b3a030dc51b152ffd9a85953fe006679ab68f30d55d07c"
+}</code></pre>
+
+  <div class="actions">
+    <a class="btn primary" href="../diagnostic.html">Try Policy Sandbox</a>
+    <a class="btn" href="../docs/Cincinnatus_Forensic_Teardown_01_Agent_Verification.pdf">Download PDF (2p)</a>
+    <a class="btn" href="command-clarity-02.html">Next report: Command clarity</a>
+  </div>
 </article>
 </div>
 </main>
 
 <footer class="site">
   <div class="wrap">
-    <p>&copy; 2026 Cincinnatus Management LLC. 12060 Trotwood Dr, Austin, TX 78753.</p>
-    <p><a href="../index.html">Home</a> &middot; <a href="index.html">Teardowns</a> &middot; <a href="../diagnostic.html">Diagnostic</a> &middot; <a href="https://www.linkedin.com/in/matt-couch-4657163b/">LinkedIn</a> &middot; <a href="mailto:info@cincinnatusmanagement.com">Email</a></p>
+    <p>&copy; 2026 Cincinnatus Management LLC, Austin, Texas.</p>
+    <p><a href="../index.html">Home</a> | <a href="index.html">All reports</a> | <a href="../diagnostic.html">Policy Sandbox</a> | <a href="mailto:info@cincinnatusmanagement.com">Email</a></p>
   </div>
 </footer>
 </body>

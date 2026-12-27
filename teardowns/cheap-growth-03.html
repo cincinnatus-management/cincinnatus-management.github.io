@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>When Cheap Growth Stops Hiding Bad Builds | Cincinnatus Management</title>
-<meta name="description" content="Field report 03: when cheap capital ends, failure-point mapping and unambiguous human specifications beat narrow software pedigrees.">
+<title>Scoping Builds Under Tight Margins | Cincinnatus Management</title>
+<meta name="description" content="How explicit failure checks and self-performed controls prevented overruns at Old Gregg Brewing and Victory Brewing.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Cincinnatus Management">
-<meta property="og:title" content="When Cheap Growth Stops Hiding Bad Builds | Field Report 03">
-<meta property="og:description" content="Why operational discipline, clear human specifications, and deterministic verification win when margins tighten.">
+<meta property="og:title" content="Scoping Builds Under Tight Margins | Cincinnatus Management">
+<meta property="og:description" content="Concrete plant capital lessons applied directly to AI workflow design.">
 <meta property="og:url" content="https://cincinnatusmanagement.com/teardowns/cheap-growth-03.html">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="When Cheap Growth Stops Hiding Bad Builds | Field Report 03">
-<meta name="twitter:description" content="Operational discipline and clear human specifications beat narrow credentials when margins tighten.">
+<meta name="twitter:title" content="Scoping Builds Under Tight Margins | Cincinnatus Management">
+<meta name="twitter:description" content="Capital discipline from real plant builds paired with editable verification rules.">
 <link rel="canonical" href="https://cincinnatusmanagement.com/teardowns/cheap-growth-03.html">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -22,13 +22,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="../index.html">Cincinnatus Management</a>
+    <a class="brand" href="../index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" fill="#0f172a"/>
+        <path d="M15.5 8.5a5 5 0 1 0 0 7" fill="none" stroke="#f8fafc" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="16.2" cy="12" r="1.5" fill="#3b82f6"/>
+      </svg>
+      <span>Cincinnatus Management</span>
+    </a>
     <nav class="primary" aria-label="Primary">
-      <a href="../index.html#practice">Practice</a>
+      <a href="../index.html#software">Software</a>
       <a href="../index.html#record">Record</a>
-      <a href="../index.html#proof">Proof Pack</a>
-      <a href="index.html" aria-current="page">Teardowns</a>
-      <a href="../diagnostic.html">Diagnostic</a>
+      <a href="../index.html#practice">Practice</a>
+      <a href="../index.html#proof">Documents</a>
+      <a href="index.html" aria-current="page">Reports</a>
+      <a href="../diagnostic.html">Policy Sandbox</a>
       <a href="../index.html#contact">Contact</a>
     </nav>
   </div>
@@ -36,33 +44,50 @@
 
 <main id="main">
 <div class="wrap">
-<article class="post">
-  <p class="section-tag">Field report 03 &middot; Tight-margin execution</p>
-  <h1>When cheap growth stops hiding bad builds</h1>
-  <p class="lede">For a decade, cheap capital and runaway expansion buried loose specs and blown budgets under rising top-line sales. That cushion is gone, and tight margins expose every vague process fast.</p>
+<article class="report">
+  <h1>Scoping builds under tight margins</h1>
+  <p class="report-meta">Technical report comparing capital project controls with deterministic software specification.</p>
+  <p class="lede">When borrowing costs and labor rates run high, vague equipment specs and unverified automation pilots show up immediately in overtime, scrap, and stalled commissioning.</p>
 
-  <h2>Failure points beat plan thickness</h2>
-  <p>Every capital expansion looks clean in the closing deck. Real estate, equipment steel, skilled labor, and energy costs have reset permanently higher. Surviving tight cycles rewards leaders who map exact failure points upfront, design builds to hold when the first vendor slips, and stay close enough to the floor to catch drift the afternoon it begins.</p>
-  <p>At Old Gregg Brewing, self-performing Allen-Bradley CompactLogix and PanelView controls and buying equipment directly brought a full facility in at $1.2M against a $2.5M projection (52% under budget). At Victory Brewing, finding root causes instead of patching symptoms sustained zero stockouts through five straight years of 130%+ growth while cutting $10 per barrel.</p>
+  <h2>Documented plant examples</h2>
+  <ul>
+    <li><strong>Old Gregg Brewing ($1.2M actual vs $2.5M projected):</strong> Self-performing Allen-Bradley CompactLogix and PanelView PLC/HMI programming and buying equipment directly cut 52% against initial project projections with zero third-party controls integrator.</li>
+    <li><strong>Victory Brewing (65,000 to 150,000+ bbl/yr):</strong> Standardizing root-cause checks across three 24/7 plants on Siemens and Rockwell controls lowered cost per barrel by $10 with zero stockouts over five years of 130%+ growth.</li>
+    <li><strong>Multi-owner build ($25M scope):</strong> Reviewing installed assets and contracts independently across competing owner groups identified $5M to $10M in misdirected capital before completion.</li>
+  </ul>
 
-  <h2>The humanities problem inside AI</h2>
-  <p>AI pilots stall for the exact same human reason industrial builds overrun: nobody wrote expectations direct enough that two strangers would read them one way. Writing unambiguous operational constraints belongs as much to experienced operators, editors, and humanities thinkers as to computer scientists.</p>
-  <p>AI acts as a mirror of humanity. It helps disciplined people reason faster, and it refuses to reason on behalf of unclear leadership. Companies screening strictly for narrow software pedigrees keep missing the rare operators who have lived on the floor and built deterministic verification gates they can prove with live receipts.</p>
+  <h2>Writing failure checks before writing code</h2>
+  <p>The same discipline carries directly into AI automation. Before wiring a model into purchasing, scheduling, or plant alarms, write down the conditions that must stop execution in a JSON file outside the prompt. Below is the real interlock template shipped in <code>hre-verify</code> v0.2.0:</p>
 
-  <div class="callout">
-    <p>Ready to stress-test your own pilot judgment? Take the <a href="../diagnostic.html">10-minute C0807 AI Piloting Diagnostic</a> (zero data leaves your browser) or download the <a href="../docs/Cincinnatus_30_Day_Plant_and_AI_Reality_Audit_Offer.pdf">30-Day Plant and AI Reality Audit Offer PDF</a>.</p>
+  <pre class="code-block"><code>{
+  "question": "Allow chiller Line 2 restart during sensor disagreement",
+  "assertions": [
+    { "claim": "discharge_pressure_ok", "supports": true,  "source": "scada_trend" },
+    { "claim": "discharge_pressure_ok", "supports": false, "source": "local_gauge" },
+    { "claim": "maintenance_lockout",   "supports": true,  "source": "cmms_work_order" }
+  ],
+  "facts": ["maintenance_lockout"],
+  "defeasible_rules": [
+    { "name": "default_start", "premises": ["discharge_pressure_ok"], "conclusion": "safe_to_start", "priority": 1 },
+    { "name": "loto_override", "premises": ["maintenance_lockout"],   "conclusion": { "not": "safe_to_start" }, "priority": 10 }
+  ]
+}</code></pre>
+
+  <p>Run <code>hre-verify verify -i examples/plant_interlock_safety.json</code> to verify that sensor disagreement stays flagged and the priority-10 lockout rule overrides the default start permission deterministically.</p>
+
+  <div class="actions">
+    <a class="btn primary" href="../diagnostic.html">Edit this rule in Policy Sandbox</a>
+    <a class="btn" href="https://github.com/cincinnatus-management/hre-verify">Inspect hre-verify v0.2.0</a>
+    <a class="btn" href="index.html">All reports</a>
   </div>
-
-  <p>Inspect open-source <a href="https://github.com/cincinnatus-management/hre-verify">hre-verify v0.1.2</a> or write Matt Couch directly at <a href="mailto:info@cincinnatusmanagement.com">info@cincinnatusmanagement.com</a> or <a href="tel:+18143860413">(814) 386-0413</a>.</p>
-  <p><a href="command-clarity-02.html">Read Teardown 02</a> &middot; <a href="index.html">Back to all teardowns</a></p>
 </article>
 </div>
 </main>
 
 <footer class="site">
   <div class="wrap">
-    <p>&copy; 2026 Cincinnatus Management LLC. 12060 Trotwood Dr, Austin, TX 78753.</p>
-    <p><a href="../index.html">Home</a> &middot; <a href="index.html">Teardowns</a> &middot; <a href="../diagnostic.html">Diagnostic</a> &middot; <a href="https://www.linkedin.com/in/matt-couch-4657163b/">LinkedIn</a> &middot; <a href="mailto:info@cincinnatusmanagement.com">Email</a></p>
+    <p>&copy; 2026 Cincinnatus Management LLC, Austin, Texas.</p>
+    <p><a href="../index.html">Home</a> | <a href="index.html">All reports</a> | <a href="../diagnostic.html">Policy Sandbox</a> | <a href="mailto:info@cincinnatusmanagement.com">Email</a></p>
   </div>
 </footer>
 </body>

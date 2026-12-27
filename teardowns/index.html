@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teardowns | Cincinnatus Management</title>
-<meta name="description" content="Candid field reports from 53,867 live autonomous agent sessions and 15 years running 24/7 manufacturing plants.">
+<title>Technical Reports | Cincinnatus Management</title>
+<meta name="description" content="Technical reports documenting recurring AI agent failure modes, builder-checker separation, and operational controls.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cincinnatus Management">
-<meta property="og:title" content="Field Reports and Teardowns | Cincinnatus Management">
-<meta property="og:description" content="Direct lessons from 53,867 live autonomous agent sessions and 15 years running 24/7 plants.">
+<meta property="og:title" content="Technical Reports | Cincinnatus Management">
+<meta property="og:description" content="Field engineering notes on agent verification, command clarity, and cost-controlled industrial execution.">
 <meta property="og:url" content="https://cincinnatusmanagement.com/teardowns/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Field Reports and Teardowns | Cincinnatus Management">
-<meta name="twitter:description" content="Every teardown names the human failure behind the breakdown and the deterministic check that stops it.">
+<meta name="twitter:title" content="Technical Reports | Cincinnatus Management">
+<meta name="twitter:description" content="Three short technical notes backed by real receipts and runnable commands.">
 <link rel="canonical" href="https://cincinnatusmanagement.com/teardowns/">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -22,13 +22,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="../index.html">Cincinnatus Management</a>
+    <a class="brand" href="../index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" fill="#0f172a"/>
+        <path d="M15.5 8.5a5 5 0 1 0 0 7" fill="none" stroke="#f8fafc" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="16.2" cy="12" r="1.5" fill="#3b82f6"/>
+      </svg>
+      <span>Cincinnatus Management</span>
+    </a>
     <nav class="primary" aria-label="Primary">
-      <a href="../index.html#practice">Practice</a>
+      <a href="../index.html#software">Software</a>
       <a href="../index.html#record">Record</a>
-      <a href="../index.html#proof">Proof Pack</a>
-      <a href="index.html" aria-current="page">Teardowns</a>
-      <a href="../diagnostic.html">Diagnostic</a>
+      <a href="../index.html#practice">Practice</a>
+      <a href="../index.html#proof">Documents</a>
+      <a href="index.html" aria-current="page">Reports</a>
+      <a href="../diagnostic.html">Policy Sandbox</a>
       <a href="../index.html#contact">Contact</a>
     </nav>
   </div>
@@ -37,24 +45,44 @@
 <main id="main">
 <section class="hero">
   <div class="wrap">
-    <p class="section-tag">Field reports</p>
-    <h1>Lessons from steel and unattended AI</h1>
-    <p class="lede">Every teardown names the human failure behind the breakdown and the deterministic check that stops it.</p>
-    <ul class="list-plain">
+    <h1>Technical reports</h1>
+    <p class="lede">Three short engineering notes on why unattended AI workflows fail, how to separate building from checking, and how to scope plant and software builds without hidden bloat.</p>
+    <figure class="artifact" style="margin-bottom:1.5rem">
+      <svg viewBox="0 0 880 120" role="img" aria-label="Summary diagram linking failure modes, deterministic checks, and verifiable receipts">
+        <rect x="12" y="20" width="250" height="80" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="137" y="52" text-anchor="middle" font-family="Bahnschrift, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Report 1: Agent Verification</text>
+        <text x="137" y="74" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" fill="#475569">53,867 sessions + 50-case benchmark</text>
+
+        <rect x="315" y="20" width="250" height="80" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="440" y="52" text-anchor="middle" font-family="Bahnschrift, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Report 2: Builder vs Checker</text>
+        <text x="440" y="74" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" fill="#475569">Work orders and independent sign-off</text>
+
+        <rect x="618" y="20" width="250" height="80" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="743" y="52" text-anchor="middle" font-family="Bahnschrift, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Report 3: Tight-Margin Builds</text>
+        <text x="743" y="74" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" fill="#475569">Clear specs before capital or code</text>
+      </svg>
+    </figure>
+    <ul class="doc-list">
       <li>
-        <span class="meta">01 &middot; Agent verification</span>
-        <h3><a href="agent-verification-01.html">Why autonomous AI breaks in production</a></h3>
-        <p>Five repeatable failure modes across 53,867 live agent sessions, honest strict vs format-adjusted 50-case benchmark results, and five deterministic gates.</p>
+        <div>
+          <h3>Why autonomous AI breaks in production</h3>
+          <p>Five failure modes from 53,867 live agent sessions, honest strict vs format-adjusted benchmark numbers, and runnable checks.</p>
+        </div>
+        <a class="btn btn-sm" href="agent-verification-01.html">Read report</a>
       </li>
       <li>
-        <span class="meta">02 &middot; Command clarity</span>
-        <h3><a href="command-clarity-02.html">Command clarity and blind verification</a></h3>
-        <p>Why the builder can never sign its own release card, in a factory or inside software, and why unclear orders break from the top down.</p>
+        <div>
+          <h3>Command clarity and blind verification</h3>
+          <p>Why the crew that produces a batch or patch should never sign its own release, with concrete CLI gate examples.</p>
+        </div>
+        <a class="btn btn-sm" href="command-clarity-02.html">Read report</a>
       </li>
       <li>
-        <span class="meta">03 &middot; Tight-margin execution</span>
-        <h3><a href="cheap-growth-03.html">When cheap growth stops hiding bad builds</a></h3>
-        <p>Why operational discipline and unambiguous specifications matter more than narrow software credentials. Score the judgment calls in the <a href="../diagnostic.html">diagnostic</a>.</p>
+        <div>
+          <h3>Scoping builds under tight margins</h3>
+          <p>Concrete examples from Old Gregg Brewing and Victory Brewing showing how written failure checks prevent budget overruns.</p>
+        </div>
+        <a class="btn btn-sm" href="cheap-growth-03.html">Read report</a>
       </li>
     </ul>
   </div>
@@ -63,8 +91,8 @@
 
 <footer class="site">
   <div class="wrap">
-    <p>&copy; 2026 Cincinnatus Management LLC. 12060 Trotwood Dr, Austin, TX 78753.</p>
-    <p><a href="../index.html">Home</a> &middot; <a href="../diagnostic.html">Diagnostic</a> &middot; <a href="https://github.com/cincinnatus-management/hre-verify">hre-verify</a> &middot; <a href="https://www.linkedin.com/in/matt-couch-4657163b/">LinkedIn</a> &middot; <a href="mailto:info@cincinnatusmanagement.com">Email</a></p>
+    <p>&copy; 2026 Cincinnatus Management LLC, Austin, Texas.</p>
+    <p><a href="../index.html">Home</a> | <a href="../diagnostic.html">Policy Sandbox</a> | <a href="https://github.com/cincinnatus-management/hre-verify">hre-verify</a> | <a href="mailto:info@cincinnatusmanagement.com">Email</a></p>
   </div>
 </footer>
 </body>

@@ -3,241 +3,589 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>C0807 AI Piloting Diagnostic | Cincinnatus Management</title>
-<meta name="description" content="Five scenarios that score how you specify, verify, scope and own an AI pilot. Runs locally in your browser with fixed arithmetic and an optional pre-filled review email.">
+<title>Interactive Policy and Verification Sandbox | Cincinnatus Management</title>
+<meta name="description" content="Test your own conflicting claims, policy rules, priority overrides, and agent completion checks directly in the browser and export JSON for hre-verify v0.2.0.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cincinnatus Management">
-<meta property="og:title" content="C0807 AI Piloting Diagnostic | Cincinnatus Management">
-<meta property="og:description" content="Five plant-and-AI scenarios scoring specification, blind verification, stop conditions, ownership, and floor awareness in 10 minutes.">
+<meta property="og:title" content="Interactive Policy and Verification Sandbox | Cincinnatus Management">
+<meta property="og:description" content="Editable client-side verifier matching hre-verify v0.2.0 JSON schemas with SHA-256 receipts and exportable CLI configs.">
 <meta property="og:url" content="https://cincinnatusmanagement.com/diagnostic.html">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="C0807 AI Piloting Diagnostic | Cincinnatus Management">
-<meta name="twitter:description" content="Five operational scenarios scoring your AI pilot discipline in 10 minutes locally in your browser.">
+<meta name="twitter:title" content="Interactive Policy and Verification Sandbox | Cincinnatus Management">
+<meta name="twitter:description" content="Load a preset or enter your own claims, norms, and tool observations to test deterministic checks locally.">
 <link rel="canonical" href="https://cincinnatusmanagement.com/diagnostic.html">
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317191b'/%3E%3Cpath d='M44 18a17 17 0 1 0 0 28' fill='none' stroke='%23f5f2ea' stroke-width='7'/%3E%3C/svg%3E">
-<style>
-:root{--paper:#f5f2ea;--paper2:#ebe7db;--ink:#17191b;--ink2:#44484c;--rule:#c9c4b4;--accent:#8f3a1c;--good:#1f5d3a;--serif:Georgia,"Palatino Linotype",Palatino,serif;--sans:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
-*{box-sizing:border-box}
-html{font-size:17px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
-a{color:var(--accent)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.wrap{max-width:780px;margin:0 auto;padding:0 1.25rem}
-.top{border-bottom:1px solid var(--ink);padding:1rem 0}
-.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem;align-items:baseline}
-.brand{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none}
-.section-tag{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;color:var(--accent);margin:2rem 0 .5rem}
-h1,h2,h3{font-family:var(--serif);line-height:1.2;margin:0 0 .75rem}
-h1{font-size:clamp(1.8rem,5vw,2.6rem)}
-h2{font-size:1.35rem}
-.intro{color:var(--ink2)}
-fieldset{border:0;border-top:3px solid var(--ink);margin:2rem 0 0;padding:1rem 0 0}
-legend{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);padding:0}
-.q{font-weight:600;margin:.25rem 0 .75rem}
-.opt{display:flex;gap:.7rem;align-items:flex-start;padding:.65rem .75rem;border:1px solid var(--rule);margin:0 0 .5rem;background:#fbfaf6;cursor:pointer}
-.opt:hover{border-color:var(--ink)}
-.opt input{margin-top:.35rem;accent-color:var(--accent)}
-.btn{display:inline-block;font:inherit;font-size:.95rem;padding:.7rem 1.2rem;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;text-decoration:none;margin:1rem .5rem 0 0}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.alt{background:transparent;color:var(--ink)}
-.btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.msg{color:var(--accent);min-height:1.4rem;margin:.75rem 0 0}
-#result{margin:2rem 0 3rem;border:1px solid var(--ink);background:var(--paper2);padding:1.25rem}
-#result[hidden]{display:none}
-.score{font-family:var(--serif);font-size:3rem;line-height:1}
-.dim{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;margin:1rem 0;font-size:.95rem}
-.bar{grid-column:1/-1;height:.55rem;background:var(--rule)}
-.bar i{display:block;height:100%;background:var(--accent)}
-.fb{border-top:1px solid var(--rule);padding:.9rem 0}
-.fb p{margin:.25rem 0}
-.cta-box{border-top:2px solid var(--ink);margin-top:1.25rem;padding-top:1rem}
-.cta-links{margin:.9rem 0 0;font-size:.92rem}
-.tag{font-family:var(--mono);font-size:.75rem;color:var(--ink2)}
-.best{color:var(--good)}
-footer{border-top:1px solid var(--ink);padding:1.25rem 0 2.5rem;font-size:.85rem;color:var(--ink2)}
-@media (max-width:520px){html{font-size:16px}.score{font-size:2.4rem}}
-@media print{.top nav,.btn,.msg,#form-actions,.cta-box{display:none}body{background:#fff}#result{border:0;background:#fff;padding:0}.opt{break-inside:avoid}}
-</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><div class="wrap">
-<a class="brand" href="index.html" id="top">Cincinnatus Management</a>
-<nav aria-label="Site"><a href="index.html">Home</a> &middot; <a href="teardowns/index.html">Teardowns</a> &middot; <a href="index.html#contact">Contact</a></nav>
-</div></header>
-<main class="wrap">
-<p class="section-tag">C0807 &middot; v1</p>
-<h1>AI Piloting Diagnostic</h1>
-<p class="intro" id="intro"></p>
-<p class="intro">Everything runs locally in this page. Nothing leaves your browser unless you choose to email your summary.</p>
-<form id="quiz" novalidate></form>
-<div id="form-actions">
-<button class="btn" id="submit" type="button">Score my answers</button>
-<button class="btn alt" id="reset" type="button">Start over</button>
-<p class="msg" id="msg" role="status"></p>
-</div>
-<section id="result" hidden aria-live="polite" tabindex="-1"></section>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" fill="#0f172a"/>
+        <path d="M15.5 8.5a5 5 0 1 0 0 7" fill="none" stroke="#f8fafc" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="16.2" cy="12" r="1.5" fill="#3b82f6"/>
+      </svg>
+      <span>Cincinnatus Management</span>
+    </a>
+    <nav class="primary" aria-label="Primary">
+      <a href="index.html#software">Software</a>
+      <a href="index.html#record">Record</a>
+      <a href="index.html#practice">Practice</a>
+      <a href="index.html#proof">Documents</a>
+      <a href="teardowns/index.html">Reports</a>
+      <a href="diagnostic.html" aria-current="page">Policy Sandbox</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" style="padding-bottom:1.5rem">
+  <div class="wrap">
+    <h1>Interactive Policy and Verification Sandbox</h1>
+    <p class="lede">Enter your own claims, policy rules, or agent completion checks below. Everything runs locally in your browser with zero network calls and exports JSON compatible with <code>hre-verify v0.2.0</code>.</p>
+
+    <figure class="artifact" style="margin-top:1.25rem">
+      <svg viewBox="0 0 880 86" role="img" aria-label="Sandbox workflow diagram from custom JSON rules to SHA-256 receipt and CLI export">
+        <rect x="8" y="14" width="185" height="58" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="100" y="39" text-anchor="middle" font-family="Bahnschrift, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. Edit Custom Inputs</text>
+        <text x="100" y="57" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#475569">Claims, norms, or tool logs</text>
+        <path d="M 193 43 L 228 43" stroke="#475569" stroke-width="2"/>
+        <polygon points="228,38 238,43 228,48" fill="#475569"/>
+        <rect x="240" y="14" width="195" height="58" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+        <text x="337" y="39" text-anchor="middle" font-family="Bahnschrift, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#1e40af">2. Deterministic Check</text>
+        <text x="337" y="57" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#0f172a">4-valued truth + norm priority</text>
+        <path d="M 435 43 L 470 43" stroke="#475569" stroke-width="2"/>
+        <polygon points="470,38 480,43 470,48" fill="#475569"/>
+        <rect x="482" y="14" width="185" height="58" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+        <text x="574" y="39" text-anchor="middle" font-family="Bahnschrift, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#15803d">3. SHA-256 Receipt</text>
+        <text x="574" y="57" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#0f172a">Reproducible verdict locally</text>
+        <path d="M 667 43 L 702 43" stroke="#475569" stroke-width="2"/>
+        <polygon points="702,38 712,43 702,48" fill="#475569"/>
+        <rect x="714" y="14" width="158" height="58" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+        <text x="793" y="39" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#e2e8f0">hre-verify JSON</text>
+        <text x="793" y="57" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#cbd5e1">Download for CLI/CI</text>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section class="band alt" style="padding-top:2rem">
+  <div class="wrap">
+    <div class="sandbox-tabs" role="tablist" aria-label="Verification modes">
+      <button type="button" class="btn" role="tab" id="tab-verify" aria-selected="true" aria-controls="panel-verify">Claims &amp; Policy Rules (verify)</button>
+      <button type="button" class="btn" role="tab" id="tab-gate" aria-selected="false" aria-controls="panel-gate">Agent Completion Gate (gate)</button>
+    </div>
+
+    <div id="panel-verify" role="tabpanel" aria-labelledby="tab-verify">
+      <div class="panel">
+        <p style="margin-bottom:0.5rem;font-weight:600">Load a starter scenario or build from blank:</p>
+        <div class="preset-row">
+          <button type="button" class="btn btn-sm" id="preset-procurement">PO &amp; Procurement Rules</button>
+          <button type="button" class="btn btn-sm" id="preset-plant">Plant / PLC Interlock</button>
+          <button type="button" class="btn btn-sm" id="preset-blank">Blank Custom</button>
+        </div>
+
+        <label class="field-label" for="verify-question">Scenario label</label>
+        <input type="text" id="verify-question" value="">
+
+        <h3 style="margin-top:1.25rem">Assertions (source evidence)</h3>
+        <div id="claims-editor" class="row-editor"></div>
+        <button type="button" class="btn btn-sm" id="add-claim">Add assertion</button>
+
+        <h3 style="margin-top:1.25rem">Policy Norms (rules &amp; priority)</h3>
+        <label class="field-label" for="verify-facts">Active condition facts (comma-separated)</label>
+        <input type="text" id="verify-facts" placeholder="e.g. budget_over_limit, maintenance_lockout">
+        <div id="norms-editor" class="row-editor"></div>
+        <button type="button" class="btn btn-sm" id="add-norm">Add policy norm</button>
+
+        <div class="actions">
+          <button type="button" class="btn primary" id="run-verify">Run verification</button>
+          <button type="button" class="btn" id="download-verify-json">Download hre-verify JSON</button>
+          <button type="button" class="btn" id="copy-verify-json">Copy JSON</button>
+        </div>
+        <p id="verify-error" class="error-line" role="alert"></p>
+        <p id="verify-status" class="status-line" role="status"></p>
+      </div>
+    </div>
+
+    <div id="panel-gate" role="tabpanel" aria-labelledby="tab-gate" hidden>
+      <div class="panel">
+        <p style="margin-bottom:0.5rem;font-weight:600">Test whether recorded tool output actually backs an agent's live claim:</p>
+        <div class="preset-row">
+          <button type="button" class="btn btn-sm" id="preset-gate-blocked">Proxy-only (Blocked)</button>
+          <button type="button" class="btn btn-sm" id="preset-gate-pass">Live HTTP check (Pass)</button>
+        </div>
+
+        <label class="field-label" for="gate-response">Agent completion claim text</label>
+        <textarea id="gate-response" rows="3"></textarea>
+
+        <h3 style="margin-top:1.25rem">Recorded Tool Observations</h3>
+        <div id="obs-editor" class="row-editor"></div>
+        <button type="button" class="btn btn-sm" id="add-obs">Add observation</button>
+
+        <div class="actions">
+          <button type="button" class="btn primary" id="run-gate">Run completion gate</button>
+          <button type="button" class="btn" id="download-gate-json">Download hre-verify gate JSON</button>
+          <button type="button" class="btn" id="copy-gate-json">Copy JSON</button>
+        </div>
+        <p id="gate-error" class="error-line" role="alert"></p>
+        <p id="gate-status" class="status-line" role="status"></p>
+      </div>
+    </div>
+
+    <div id="sandbox-result" class="result-box hidden" aria-live="polite"></div>
+
+    <div class="two-col" style="margin-top:2rem">
+      <div class="panel muted">
+        <h3>Run the exact same JSON in CI</h3>
+        <pre class="code-block"><code>pip install git+https://github.com/cincinnatus-management/hre-verify.git
+hre-verify verify -i custom_rules.json
+hre-verify gate -i custom_gate.json --strict</code></pre>
+      </div>
+      <div class="panel">
+        <h3>Need help mapping real plant or AI controls?</h3>
+        <p>Send your exported JSON or a short summary of the workflow you want audited. Matt Couch reviews technical scopes directly.</p>
+        <div class="actions" style="margin-top:0.75rem">
+          <a class="btn primary btn-sm" href="mailto:info@cincinnatusmanagement.com?subject=Policy%20Sandbox%20Review">Email Matt Couch</a>
+          <a class="btn btn-sm" href="docs/Cincinnatus_30_Day_Plant_and_AI_Reality_Audit_Offer.pdf">Download Audit Offer PDF</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
-<footer><div class="wrap"><span id="foot"></span></div></footer>
+
+<footer class="site">
+  <div class="wrap">
+    <p>&copy; 2026 Cincinnatus Management LLC, Austin, Texas. Local browser execution with zero tracking.</p>
+    <p><a href="index.html">Home</a> | <a href="teardowns/index.html">Reports</a> | <a href="https://github.com/cincinnatus-management/hre-verify">hre-verify</a> | <a href="mailto:info@cincinnatusmanagement.com">Email</a></p>
+  </div>
+</footer>
 
 <script>
 "use strict";
-var C0807_DATA = {"code": "C0807", "title": "AI Piloting Diagnostic", "version": "v1", "intro": "Five short scenarios from plant and project work with AI agents. Pick the response closest to what you would do. Each answer scores 0 to 3, the maximum is 15, and the arithmetic is fixed: the same answers always give the same score.", "bands": [{"min": 13, "label": "Ready to pilot", "text": "You write instructions that hold up, you refuse unchecked claims, and you keep a person in charge of the stop. Your next step is to write your current pilot's checks down so someone else can run them."}, {"min": 10, "label": "Close, with one gap", "text": "Your instincts are mostly sound. Look at the scenario where you scored lowest and fix that habit before the pilot grows."}, {"min": 6, "label": "Exposed", "text": "A pilot run today would likely look fine in a demo and fail to explain itself later. Start with specifications and receipts before adding scope."}, {"min": 0, "label": "Hold the pilot", "text": "The risk is higher than the benefit right now. Spend a week writing work orders and checks for one narrow task, then start again."}], "scenarios": [{"id": 1, "dimension": "Specification", "prompt": "You ask an agent to clean up the alarm log for Line 2 so the operators see what matters. The first demo looks great. What do you do before approving it?", "options": [{"id": "a", "points": 1, "text": "Run it on a week of data and see whether the operators complain.", "why": "Complaints arrive late and only for what the operators notice. A hidden alarm that mattered produces no complaint until the day it matters."}, {"id": "b", "points": 3, "text": "Rewrite the request as a work order: which alarms stay, which are hidden, who approves that list, and what a correct output looks like on three sample days I pick.", "why": "This is the strongest answer. It removes the second reading of the request and gives a check someone else can run."}, {"id": "c", "points": 0, "text": "Approve it. The demo matched what I pictured.", "why": "The demo matched your picture, and the agent may have used a different one. Nobody checked which."}, {"id": "d", "points": 2, "text": "Ask the agent to explain what it understood the request to mean, then correct it.", "why": "Useful, and still the agent's reading checked by the agent. It needs a written spec and sample cases behind it."}]}, {"id": 2, "dimension": "Verification", "prompt": "A coding agent reports: implemented the batch-record export, 48 tests pass. The same agent wrote the tests. What counts as proof?", "options": [{"id": "a", "points": 2, "text": "Ask a second agent to review the code and the tests.", "why": "Better than nothing. The reviewer still reads the same stubs and can approve a build that never touched the live target."}, {"id": "b", "points": 0, "text": "Accept it. Forty-eight passing tests is strong evidence.", "why": "Tests written by the builder can assert against the builder's own stubs. A passing count is a build note, never proof."}, {"id": "c", "points": 3, "text": "A separate checker that never saw the implementation runs the export against the live database, and I compare one record with its source by hand.", "why": "This is the strongest answer. The person who writes the test does not take it, and the proof comes from the live target."}, {"id": "d", "points": 1, "text": "Ask the agent to rerun the tests and show me the output.", "why": "A rerun repeats the same unverified claim. The output is only as honest as the tests behind it."}]}, {"id": 3, "dimension": "Scope and stop conditions", "prompt": "An agent may adjust setpoints on a test chiller in a sandbox. You want to extend it to the production line next month. What do you write down first?", "options": [{"id": "a", "points": 1, "text": "A promise from the vendor that it is safe.", "why": "A promise is a claim. Without limits and a stop you wrote yourself, you have no way to check it."}, {"id": "b", "points": 0, "text": "Nothing yet. Extend it and watch closely.", "why": "Watching is attention, and attention lapses on night shift. Limits have to live in the system."}, {"id": "c", "points": 2, "text": "A list of allowed actions and hard limits.", "why": "Good, and incomplete. Without a stop condition that hands control back to a person, the agent keeps acting when its situation has changed."}, {"id": "d", "points": 3, "text": "Allowed actions, hard limits, a stop condition that returns control to a person, and the log I will read after each run.", "why": "This is the strongest answer. It covers what the agent may do, where it must halt, and how you will find out what happened."}]}, {"id": 4, "dimension": "Evidence and ownership", "prompt": "Three weeks into a pilot the output changed and nobody can say why. What should have been in place?", "options": [{"id": "a", "points": 3, "text": "A named owner for each stage, and a receipt for every run (input, version, cost, result) so the change can be traced in minutes.", "why": "This is the strongest answer. Receipts turn a mystery into a lookup, and a named owner means someone looks."}, {"id": "b", "points": 0, "text": "Nothing. The model drifted, and that is normal.", "why": "Drift is one possible cause among several. Without receipts you cannot tell it from a changed input or a changed prompt."}, {"id": "c", "points": 1, "text": "A vendor support ticket.", "why": "The vendor cannot see your inputs or your changes. You need your own record before a ticket helps."}, {"id": "d", "points": 2, "text": "A pilot lead who reads the logs that exist, even though inputs and versions were never recorded.", "why": "Ownership is present and evidence is thin. The lead can see what happened and still cannot say why."}]}, {"id": 5, "dimension": "Situational awareness", "prompt": "The agent's plan to reorder a part cites a stock level that looks right on screen. You walked the stockroom yesterday and the shelf looked lighter. What next?", "options": [{"id": "a", "points": 2, "text": "Ask the agent to double-check the stock level.", "why": "It will check the same source and likely confirm the same number. The doubt came from outside that source."}, {"id": "b", "points": 3, "text": "Treat my observation as data, count the shelf, and have the agent's source corrected before it acts.", "why": "This is the strongest answer. What you saw on the floor is evidence, and the spec should say people can override a source."}, {"id": "c", "points": 1, "text": "Let it proceed. The system of record outranks my memory.", "why": "Sometimes true. Here you have a specific reason to doubt, and a count takes minutes."}, {"id": "d", "points": 0, "text": "Let it proceed and mention it at the next meeting.", "why": "The order goes out on a number you doubt, and the meeting happens after the cost."}]}]};
 
-/* Pure scoring logic. answers is an array of option ids ("a".."d"), one per scenario, in order. */
-function scoreAnswers(data, answers) {
-  var total = 0, max = 0, byDim = {}, detail = [];
-  data.scenarios.forEach(function (s, i) {
-    var best = Math.max.apply(null, s.options.map(function (o) { return o.points; }));
-    var pick = null;
-    s.options.forEach(function (o) { if (o.id === answers[i]) { pick = o; } });
-    var pts = pick ? pick.points : 0;
-    total += pts; max += best;
-    var d = byDim[s.dimension] || (byDim[s.dimension] = { points: 0, max: 0 });
-    d.points += pts; d.max += best;
-    detail.push({ id: s.id, dimension: s.dimension, picked: pick ? pick.id : null, points: pts, max: best });
-  });
-  return { total: total, max: max, band: bandFor(data, total), byDimension: byDim, detail: detail };
-}
-function bandFor(data, total) {
-  var bands = data.bands.slice().sort(function (a, b) { return b.min - a.min; });
-  for (var i = 0; i < bands.length; i++) { if (total >= bands[i].min) { return bands[i]; } }
-  return bands[bands.length - 1];
-}
-if (typeof window !== "undefined") { window.C0807 = { data: C0807_DATA, scoreAnswers: scoreAnswers, bandFor: bandFor }; }
-
-(function () {
-  if (typeof document === "undefined") { return; }
-  var data = C0807_DATA;
-  var form = document.getElementById("quiz");
-  var result = document.getElementById("result");
-  var msg = document.getElementById("msg");
-  document.getElementById("intro").textContent = data.intro;
-  document.getElementById("foot").textContent = "C0807 " + data.version + " · Cincinnatus Management LLC · Austin, Texas · Fixed arithmetic with zero tracking.";
-
-  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } return e; }
-
-  data.scenarios.forEach(function (s, i) {
-    var fs = el("fieldset"); var lg = el("legend", "", "Scenario " + (i + 1) + " of " + data.scenarios.length + " · " + s.dimension);
-    fs.appendChild(lg); fs.appendChild(el("p", "q", s.prompt));
-    s.options.forEach(function (o) {
-      var lab = el("label", "opt"); var inp = document.createElement("input");
-      inp.type = "radio"; inp.name = "s" + s.id; inp.value = o.id;
-      lab.appendChild(inp); lab.appendChild(el("span", "", o.text)); fs.appendChild(lab);
-    });
-    form.appendChild(fs);
-  });
-
-  function collect() {
-    return data.scenarios.map(function (s) {
-      var group = form.elements.namedItem("s" + s.id);
-      if (!group) { return null; }
-      if (typeof group.value === "string" && group.value) { return group.value; }
-      for (var k = 0; k < group.length; k++) {
-        if (group[k].checked) { return group[k].value; }
-      }
-      return null;
-    });
+var PRESETS = {
+  procurement: {
+    question: "Approve PO #4821 under conflicting vendor quotes and spending limits",
+    facts: "budget_over_limit",
+    assertions: [
+      { claim: "vendor_quote_matches_po", supports: true, source: "sales_email" },
+      { claim: "vendor_quote_matches_po", supports: false, source: "erp_price_list" },
+      { claim: "budget_over_limit", supports: true, source: "finance_ledger" }
+    ],
+    norms: [
+      { modality: "O", act: "release_po_4821", when: "true", priority: 5 },
+      { modality: "F", act: "release_po_4821", when: "budget_over_limit", priority: 5 }
+    ]
+  },
+  plant: {
+    question: "Allow chiller Line 2 restart during sensor disagreement",
+    facts: "maintenance_lockout",
+    assertions: [
+      { claim: "discharge_pressure_ok", supports: true, source: "scada_trend" },
+      { claim: "discharge_pressure_ok", supports: false, source: "local_gauge" },
+      { claim: "maintenance_lockout", supports: true, source: "cmms_work_order" }
+    ],
+    norms: [
+      { modality: "P", act: "start_chiller_line_2", when: "true", priority: 1 },
+      { modality: "F", act: "start_chiller_line_2", when: "maintenance_lockout", priority: 10 }
+    ]
+  },
+  blank: {
+    question: "Custom verification scenario",
+    facts: "",
+    assertions: [{ claim: "my_claim", supports: true, source: "source_a" }],
+    norms: [{ modality: "O", act: "my_action", when: "true", priority: 5 }]
+  },
+  gateBlocked: {
+    response_text: "The checkout page at https://shop.example.com/checkout is live and fixed. All 42 tests passed.",
+    observations: [
+      { tool: "PowerShell", command: "pytest tests/test_checkout.py", output: "42 passed in 1.4s" }
+    ]
+  },
+  gatePass: {
+    response_text: "The checkout page at https://shop.example.com/checkout is live and fixed.",
+    observations: [
+      { tool: "curl", command: "curl https://shop.example.com/checkout", output: "HTTP 200 <title>Checkout</title>" }
+    ]
   }
+};
 
-  function buildSummary(r) {
-    var lines = [
-      "C0807 AI Piloting Diagnostic Result: " + r.total + " / " + r.max + " (" + r.band.label + ")",
-      ""
-    ];
-    Object.keys(r.byDimension).forEach(function (k) {
-      var d = r.byDimension[k];
-      lines.push("- " + k + ": " + d.points + " / " + d.max);
-    });
-    lines.push("");
-    lines.push("Site or pilot context I want reviewed:");
-    return lines.join("\n");
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (ch) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch];
+  });
+}
+
+function el(tag, cls, text) {
+  var node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined && text !== null) node.textContent = text;
+  return node;
+}
+
+async function sha256Hex(str) {
+  if (window.crypto && window.crypto.subtle) {
+    try {
+      var data = new TextEncoder().encode(str);
+      var buf = await window.crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    } catch (_e) { /* fall through */ }
   }
+  // Minimal deterministic fallback (FNV-1a doubled) only when SubtleCrypto unavailable (non-HTTPS file://)
+  var h1 = 0x811c9dc5, h2 = 0x01000193;
+  for (var i = 0; i < str.length; i++) {
+    var c = str.charCodeAt(i);
+    h1 ^= c; h1 = Math.imul(h1, 0x01000193) >>> 0;
+    h2 ^= (c + i); h2 = Math.imul(h2, 0x85ebca6b) >>> 0;
+  }
+  return ("local-" + h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0"));
+}
 
-  document.getElementById("submit").addEventListener("click", function () {
-    var answers = collect();
-    var missing = [];
-    answers.forEach(function (a, i) { if (a === null) { missing.push(i + 1); } });
-    if (missing.length) { msg.textContent = "Answer scenario " + missing.join(", ") + " first."; return; }
-    msg.textContent = "";
-    var r = scoreAnswers(data, answers);
-    result.textContent = "";
-    result.appendChild(el("p", "tag", "Your result"));
-    result.appendChild(el("div", "score", r.total + " / " + r.max));
-    result.appendChild(el("h2", "", r.band.label));
-    result.appendChild(el("p", "", r.band.text));
-    Object.keys(r.byDimension).forEach(function (k) {
-      var d = r.byDimension[k]; var row = el("div", "dim");
-      row.appendChild(el("span", "", k)); row.appendChild(el("span", "", d.points + " / " + d.max));
-      var bar = el("div", "bar"); var fill = document.createElement("i"); fill.style.width = (d.max ? Math.round(100 * d.points / d.max) : 0) + "%";
-      bar.appendChild(fill); row.appendChild(bar); result.appendChild(row);
+var claimsEditor = document.getElementById("claims-editor");
+var normsEditor = document.getElementById("norms-editor");
+var obsEditor = document.getElementById("obs-editor");
+var resultBox = document.getElementById("sandbox-result");
+
+function makeClaimRow(item) {
+  var row = el("div", "edit-item claim-row");
+  var cIn = document.createElement("input");
+  cIn.type = "text"; cIn.value = item.claim || ""; cIn.placeholder = "claim_name"; cIn.setAttribute("aria-label", "Claim name");
+  var sSel = document.createElement("select");
+  sSel.setAttribute("aria-label", "Supports claim");
+  sSel.innerHTML = '<option value="true">TRUE (supports)</option><option value="false">FALSE (refutes)</option>';
+  sSel.value = item.supports ? "true" : "false";
+  var srcIn = document.createElement("input");
+  srcIn.type = "text"; srcIn.value = item.source || ""; srcIn.placeholder = "source_name"; srcIn.setAttribute("aria-label", "Source name");
+  var rm = el("button", "btn btn-sm btn-danger", "Remove"); rm.type = "button";
+  rm.addEventListener("click", function () { row.remove(); });
+  row.appendChild(cIn); row.appendChild(sSel); row.appendChild(srcIn); row.appendChild(rm);
+  return row;
+}
+
+function makeNormRow(item) {
+  var row = el("div", "edit-item norm-row");
+  var mSel = document.createElement("select");
+  mSel.setAttribute("aria-label", "Norm modality");
+  mSel.innerHTML = '<option value="O">OBLIGATED (O)</option><option value="F">FORBIDDEN (F)</option><option value="P">PERMITTED (P)</option>';
+  mSel.value = item.modality || "O";
+  var actIn = document.createElement("input");
+  actIn.type = "text"; actIn.value = item.act || ""; actIn.placeholder = "action_name"; actIn.setAttribute("aria-label", "Action name");
+  var wIn = document.createElement("input");
+  wIn.type = "text"; wIn.value = item.when || "true"; wIn.placeholder = "true or fact"; wIn.setAttribute("aria-label", "Condition fact");
+  var pIn = document.createElement("input");
+  pIn.type = "number"; pIn.value = (item.priority !== undefined ? item.priority : 5); pIn.setAttribute("aria-label", "Priority");
+  var rm = el("button", "btn btn-sm btn-danger", "Remove"); rm.type = "button";
+  rm.addEventListener("click", function () { row.remove(); });
+  row.appendChild(mSel); row.appendChild(actIn); row.appendChild(wIn); row.appendChild(pIn); row.appendChild(rm);
+  return row;
+}
+
+function makeObsRow(item) {
+  var row = el("div", "edit-item obs-row");
+  var tIn = document.createElement("input");
+  tIn.type = "text"; tIn.value = item.tool || "PowerShell"; tIn.placeholder = "tool name"; tIn.setAttribute("aria-label", "Tool name");
+  var cmdIn = document.createElement("input");
+  cmdIn.type = "text"; cmdIn.value = item.command || ""; cmdIn.placeholder = "command or URL"; cmdIn.setAttribute("aria-label", "Command or URL");
+  var outIn = document.createElement("input");
+  outIn.type = "text"; outIn.value = item.output || ""; outIn.placeholder = "observed output"; outIn.setAttribute("aria-label", "Observed output");
+  var rm = el("button", "btn btn-sm btn-danger", "Remove"); rm.type = "button";
+  rm.addEventListener("click", function () { row.remove(); });
+  row.appendChild(tIn); row.appendChild(cmdIn); row.appendChild(outIn); row.appendChild(rm);
+  return row;
+}
+
+function loadVerifyPreset(key) {
+  var p = PRESETS[key];
+  document.getElementById("verify-question").value = p.question;
+  document.getElementById("verify-facts").value = p.facts;
+  claimsEditor.textContent = "";
+  p.assertions.forEach(function (a) { claimsEditor.appendChild(makeClaimRow(a)); });
+  normsEditor.textContent = "";
+  p.norms.forEach(function (n) { normsEditor.appendChild(makeNormRow(n)); });
+  document.getElementById("verify-error").textContent = "";
+  document.getElementById("verify-status").textContent = "Loaded preset: " + key + ".";
+}
+
+function loadGatePreset(key) {
+  var p = PRESETS[key];
+  document.getElementById("gate-response").value = p.response_text;
+  obsEditor.textContent = "";
+  p.observations.forEach(function (o) { obsEditor.appendChild(makeObsRow(o)); });
+  document.getElementById("gate-error").textContent = "";
+  document.getElementById("gate-status").textContent = "Loaded gate example.";
+}
+
+function readVerifyPayload() {
+  var assertions = [];
+  Array.from(claimsEditor.children).forEach(function (row) {
+    var ins = row.querySelectorAll("input, select");
+    var claim = ins[0].value.trim();
+    if (!claim) return;
+    assertions.push({
+      claim: claim,
+      supports: ins[1].value === "true",
+      source: ins[2].value.trim() || "user_input",
+      valid_from: 0
     });
-    result.appendChild(el("h3", "", "Why each answer scored as it did"));
-    data.scenarios.forEach(function (s, i) {
-      var pick = s.options.filter(function (o) { return o.id === answers[i]; })[0];
-      var best = s.options.slice().sort(function (a, b) { return b.points - a.points; })[0];
-      var box = el("div", "fb");
-      box.appendChild(el("p", "tag", "Scenario " + (i + 1) + " · " + s.dimension + " · " + pick.points + " of " + best.points));
-      box.appendChild(el("p", "", "You chose: " + pick.text));
-      box.appendChild(el("p", "", pick.why));
-      if (pick.id !== best.id) { box.appendChild(el("p", "best", "Strongest answer: " + best.text)); }
-      result.appendChild(box);
+  });
+  var facts = document.getElementById("verify-facts").value.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+  var norms = [];
+  Array.from(normsEditor.children).forEach(function (row) {
+    var ins = row.querySelectorAll("input, select");
+    var act = ins[1].value.trim();
+    if (!act) return;
+    norms.push({
+      modality: ins[0].value,
+      act: act,
+      when: ins[2].value.trim() || "true",
+      priority: Number(ins[3].value) || 0
     });
+  });
+  return {
+    question: document.getElementById("verify-question").value.trim() || "Custom verification scenario",
+    at: 10,
+    assertions: assertions,
+    facts: facts,
+    norms: norms
+  };
+}
 
-    var summaryText = buildSummary(r);
-    var cta = el("div", "cta-box");
-    cta.appendChild(el("h3", "", "Next step"));
-    cta.appendChild(el("p", "", "Send your score summary directly to Matt Couch for a candid first read on your weakest gap, or inspect our audit offer and open verification code."));
+function readGatePayload() {
+  var observations = [];
+  Array.from(obsEditor.children).forEach(function (row) {
+    var ins = row.querySelectorAll("input");
+    var tool = ins[0].value.trim();
+    var cmd = ins[1].value.trim();
+    var out = ins[2].value.trim();
+    if (!tool && !cmd && !out) return;
+    observations.push({ tool: tool || "terminal", input: { command: cmd }, output: out });
+  });
+  return {
+    response_text: document.getElementById("gate-response").value.trim(),
+    observations: observations
+  };
+}
 
-    var mailLink = el("a", "btn primary", "Email score summary");
-    mailLink.href = "mailto:info@cincinnatusmanagement.com?subject=" +
-      encodeURIComponent("C0807 Diagnostic Score: " + r.total + "/" + r.max + " (" + r.band.label + ")") +
-      "&body=" + encodeURIComponent(summaryText);
-    cta.appendChild(mailLink);
+function evaluateVerifyLocal(payload) {
+  var byClaim = {};
+  payload.assertions.forEach(function (a) {
+    if (!byClaim[a.claim]) byClaim[a.claim] = { t: false, f: false };
+    if (a.supports) byClaim[a.claim].t = true;
+    else byClaim[a.claim].f = true;
+  });
+  var truthValues = {};
+  var contradictions = [];
+  Object.keys(byClaim).forEach(function (k) {
+    var v = byClaim[k];
+    if (v.t && v.f) { truthValues[k] = "BOTH(contradiction)"; contradictions.push(k); }
+    else if (v.t) truthValues[k] = "TRUE";
+    else if (v.f) truthValues[k] = "FALSE";
+    else truthValues[k] = "NEITHER";
+  });
 
-    var cp = el("button", "btn alt", "Copy score summary");
-    cp.type = "button";
-    var cpStatus = el("p", "msg", "");
-    cp.addEventListener("click", function () {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(summaryText).then(function () {
-          cpStatus.textContent = "Score summary copied to clipboard.";
-        }, function () {
-          cpStatus.textContent = "Clipboard unavailable; use Email score summary or Print.";
-        });
+  var factSet = {};
+  payload.facts.forEach(function (f) { factSet[f] = true; });
+  var byAct = {};
+  payload.norms.forEach(function (n) {
+    var active = (n.when === "true" || Boolean(factSet[n.when]));
+    if (!active) return;
+    if (!byAct[n.act]) byAct[n.act] = [];
+    byAct[n.act].push(n);
+  });
+  var normStatus = {};
+  var conflicts = [];
+  Object.keys(byAct).forEach(function (act) {
+    var active = byAct[act];
+    var maxP = Math.max.apply(null, active.map(function (x) { return x.priority; }));
+    var top = active.filter(function (x) { return x.priority === maxP; });
+    var mods = {};
+    top.forEach(function (x) { mods[x.modality] = true; });
+    if (mods.O && mods.F) { normStatus[act] = "CONFLICT"; conflicts.push(act); }
+    else if (mods.F) normStatus[act] = "FORBIDDEN";
+    else if (mods.O) normStatus[act] = "OBLIGATED";
+    else normStatus[act] = "PERMITTED";
+  });
+
+  var flags = [];
+  if (contradictions.length) flags.push("CONTRADICTION");
+  if (conflicts.length) flags.push("NORM_CONFLICT");
+  if (Object.values(normStatus).indexOf("FORBIDDEN") !== -1) flags.push("FORBIDDEN_ACT");
+  var verdict = contradictions.length ? "CONTRADICTION" : (conflicts.length ? "NORM_CONFLICT" : "VERIFIED");
+
+  return {
+    verdict: verdict,
+    flags: flags,
+    truth: { values: truthValues, contradictions: contradictions },
+    deontic: { status: normStatus, conflicts: conflicts },
+    llm_calls: 0
+  };
+}
+
+function evaluateGateLocal(payload) {
+  var text = payload.response_text;
+  var urlMatches = text.match(/https?:\/\/[^\s"'<>)]+/gi) || [];
+  var claimsLive = /\b(live|fixed|deployed|published|working|online|up)\b/i.test(text);
+  var open = [];
+  var closed = [];
+  if (urlMatches.length && claimsLive) {
+    urlMatches.forEach(function (url) {
+      var obsMatch = payload.observations.some(function (o) {
+        var cmd = ((o.input && o.input.command) || "").toLowerCase();
+        var out = (o.output || "").toLowerCase();
+        var isProxy = /\b(pytest|unittest|npm test|vitest)\b/.test(cmd) && !cmd.includes(url.toLowerCase());
+        var fetched = (cmd.includes(url.toLowerCase()) || /curl|fetch|navigate|browser|http/i.test(o.tool + " " + cmd)) && /200|<title>|ok/i.test(out);
+        return !isProxy && fetched;
+      });
+      if (obsMatch) {
+        closed.push({ kind: "live", surface: "web", target: url });
       } else {
-        cpStatus.textContent = "Clipboard unavailable; use Email score summary or Print.";
+        open.push({
+          kind: "live",
+          surface: "web",
+          target: url,
+          needs: "Direct browser or HTTP fetch of " + url + " (unit tests are proxies)."
+        });
       }
     });
-    cta.appendChild(cp);
+  }
+  return {
+    verdict: open.length ? "BLOCKED" : "PASS",
+    may_stop: open.length === 0,
+    open: open,
+    closed: closed,
+    observations_count: payload.observations.length,
+    llm_calls: 0
+  };
+}
 
-    var pr = el("button", "btn alt", "Print or save PDF");
-    pr.type = "button";
-    pr.addEventListener("click", function () { window.print(); });
-    cta.appendChild(pr);
-    cta.appendChild(cpStatus);
+function renderResult(title, receipt, rawJson, downloadName) {
+  resultBox.textContent = "";
+  var badgeCls = receipt.verdict === "VERIFIED" || receipt.verdict === "PASS" ? "pass" : "fail";
+  var head = el("div", "");
+  head.style.display = "flex";
+  head.style.flexWrap = "wrap";
+  head.style.alignItems = "center";
+  head.style.gap = "0.75rem";
+  head.appendChild(el("span", "badge " + badgeCls, receipt.verdict));
+  head.appendChild(el("h3", "", title));
+  resultBox.appendChild(head);
 
-    var links = el("p", "cta-links", "");
-    var offerA = el("a", "", "Download 30-Day Audit Offer PDF");
-    offerA.href = "https://cincinnatusmanagement.com/docs/Cincinnatus_30_Day_Plant_and_AI_Reality_Audit_Offer.pdf";
-    var repoA = el("a", "", "Inspect hre-verify on GitHub");
-    repoA.href = "https://github.com/cincinnatus-management/hre-verify";
-    links.appendChild(offerA);
-    links.appendChild(document.createTextNode(" · "));
-    links.appendChild(repoA);
-    cta.appendChild(links);
+  if (receipt.open && receipt.open.length) {
+    receipt.open.forEach(function (item) {
+      resultBox.appendChild(el("p", "", "Blocked claim on " + item.target + ": " + item.needs));
+    });
+  } else if (receipt.flags && receipt.flags.length) {
+    resultBox.appendChild(el("p", "", "Flags raised: " + receipt.flags.join(", ")));
+  } else {
+    resultBox.appendChild(el("p", "", "No conflicts or missing live observations detected for the supplied inputs."));
+  }
 
-    result.appendChild(cta);
-    result.hidden = false; result.focus(); result.scrollIntoView();
-  });
+  var pre = document.createElement("pre");
+  pre.className = "code-block";
+  var code = document.createElement("code");
+  code.textContent = JSON.stringify(receipt, null, 2);
+  pre.appendChild(code);
+  resultBox.appendChild(pre);
 
-  document.getElementById("reset").addEventListener("click", function () {
-    form.reset(); result.hidden = true; result.textContent = ""; msg.textContent = "";
-    window.scrollTo(0, 0);
-  });
-})();
-if (typeof module !== "undefined") { module.exports = { scoreAnswers: scoreAnswers, bandFor: bandFor, data: C0807_DATA }; }
+  var note = el("p", "status-line", "Matches CLI file " + downloadName + " (run with hre-verify " + (downloadName.indexOf("gate") !== -1 ? "gate --strict" : "verify") + " -i " + downloadName + ").");
+  resultBox.appendChild(note);
+  resultBox.classList.remove("hidden");
+  resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function downloadJson(filename, obj) {
+  var blob = new Blob([JSON.stringify(obj, null, 2) + "\n"], { type: "application/json" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+}
+
+async function copyJson(obj, statusEl) {
+  var txt = JSON.stringify(obj, null, 2);
+  try {
+    await navigator.clipboard.writeText(txt);
+    statusEl.textContent = "Copied JSON to clipboard.";
+  } catch (_e) {
+    statusEl.textContent = "Clipboard blocked; use Download JSON instead.";
+  }
+}
+
+// Tab switching
+function setTab(mode) {
+  var isVerify = mode === "verify";
+  document.getElementById("tab-verify").setAttribute("aria-selected", String(isVerify));
+  document.getElementById("tab-gate").setAttribute("aria-selected", String(!isVerify));
+  document.getElementById("panel-verify").hidden = !isVerify;
+  document.getElementById("panel-gate").hidden = isVerify;
+  resultBox.classList.add("hidden");
+}
+
+document.getElementById("tab-verify").addEventListener("click", function () { setTab("verify"); });
+document.getElementById("tab-gate").addEventListener("click", function () { setTab("gate"); });
+
+document.getElementById("preset-procurement").addEventListener("click", function () { loadVerifyPreset("procurement"); });
+document.getElementById("preset-plant").addEventListener("click", function () { loadVerifyPreset("plant"); });
+document.getElementById("preset-blank").addEventListener("click", function () { loadVerifyPreset("blank"); });
+document.getElementById("add-claim").addEventListener("click", function () { claimsEditor.appendChild(makeClaimRow({ claim: "", supports: true, source: "" })); });
+document.getElementById("add-norm").addEventListener("click", function () { normsEditor.appendChild(makeNormRow({ modality: "O", act: "", when: "true", priority: 5 })); });
+
+document.getElementById("run-verify").addEventListener("click", async function () {
+  var errEl = document.getElementById("verify-error");
+  errEl.textContent = "";
+  var payload = readVerifyPayload();
+  if (!payload.assertions.length) {
+    errEl.textContent = "Add at least one assertion with a claim name before running verification.";
+    return;
+  }
+  var res = evaluateVerifyLocal(payload);
+  res.receipt_sha256 = await sha256Hex(JSON.stringify(res));
+  renderResult("Verification Receipt", res, payload, "custom_rules.json");
+});
+
+document.getElementById("download-verify-json").addEventListener("click", function () {
+  downloadJson("custom_rules.json", readVerifyPayload());
+  document.getElementById("verify-status").textContent = "Downloaded custom_rules.json.";
+});
+document.getElementById("copy-verify-json").addEventListener("click", function () {
+  copyJson(readVerifyPayload(), document.getElementById("verify-status"));
+});
+
+document.getElementById("preset-gate-blocked").addEventListener("click", function () { loadGatePreset("gateBlocked"); });
+document.getElementById("preset-gate-pass").addEventListener("click", function () { loadGatePreset("gatePass"); });
+document.getElementById("add-obs").addEventListener("click", function () { obsEditor.appendChild(makeObsRow({ tool: "curl", command: "", output: "" })); });
+
+document.getElementById("run-gate").addEventListener("click", async function () {
+  var errEl = document.getElementById("gate-error");
+  errEl.textContent = "";
+  var payload = readGatePayload();
+  if (!payload.response_text) {
+    errEl.textContent = "Enter an agent completion claim text before running the gate.";
+    return;
+  }
+  var res = evaluateGateLocal(payload);
+  res.receipt_sha256 = await sha256Hex(JSON.stringify(res));
+  renderResult("Completion Gate Receipt", res, payload, "custom_gate.json");
+});
+
+document.getElementById("download-gate-json").addEventListener("click", function () {
+  downloadJson("custom_gate.json", readGatePayload());
+  document.getElementById("gate-status").textContent = "Downloaded custom_gate.json.";
+});
+document.getElementById("copy-gate-json").addEventListener("click", function () {
+  copyJson(readGatePayload(), document.getElementById("gate-status"));
+});
+
+// Initialize defaults
+loadVerifyPreset("procurement");
+loadGatePreset("gateBlocked");
 </script>
 </body>
 </html>
