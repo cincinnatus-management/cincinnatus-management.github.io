@@ -16,6 +16,8 @@
 <link rel="canonical" href="https://cincinnatusmanagement.com/">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -23,10 +25,10 @@
 <header class="site">
   <div class="wrap">
     <a class="brand" href="index.html">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="2" y="2" width="20" height="20" rx="5" fill="#0f172a"/>
-        <path d="M15.5 8.5a5 5 0 1 0 0 7" fill="none" stroke="#f8fafc" stroke-width="2.4" stroke-linecap="round"/>
-        <circle cx="16.2" cy="12" r="1.5" fill="#3b82f6"/>
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="#132036"/>
+        <path d="M21 11.2a6.8 6.8 0 1 0 0 9.6" fill="none" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="22.4" cy="16" r="2.2" fill="#f59e0b"/>
       </svg>
       <span>Cincinnatus Management</span>
     </a>
@@ -36,140 +38,194 @@
       <a href="#practice">Practice</a>
       <a href="#proof">Documents</a>
       <a href="teardowns/index.html">Reports</a>
-      <a href="diagnostic.html">Policy Sandbox</a>
       <a href="#contact">Contact</a>
+      <a class="nav-cta" href="diagnostic.html">Policy Sandbox</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-<section class="hero">
+<section class="hero-dark">
   <div class="wrap">
     <div class="hero-grid">
       <div>
         <h1>Plant operations and AI verification software</h1>
         <p class="lede">We audit manufacturing facilities, self-performed controls, and stalled AI pilots. We also maintain <code>hre-verify</code> v0.2.0, a zero-dependency Python CLI that catches conflicting claims, broken policies, and unverified agent completions outside the language model.</p>
         <div class="actions">
-          <a class="btn primary" href="diagnostic.html">Open policy sandbox</a>
-          <a class="btn" href="#contact">Scope a 30-day audit</a>
+          <a class="btn amber" href="diagnostic.html">Open policy sandbox</a>
+          <a class="btn ghost-dark" href="#contact">Scope a 30-day audit</a>
         </div>
-        <p style="margin-top:1.1rem;font-size:0.9375rem;color:var(--ink-muted)">
-          Source code: <a href="https://github.com/cincinnatus-management/hre-verify">github.com/cincinnatus-management/hre-verify</a> (Apache-2.0, Python 3.11+, 0 LLM calls).
-        </p>
+        <div class="hero-meta-row">
+          <span>Apache-2.0 open source</span>
+          <a href="https://github.com/cincinnatus-management/hre-verify">github.com/cincinnatus-management/hre-verify</a>
+          <span>Python 3.11+ | 0 LLM calls</span>
+        </div>
       </div>
-      <div class="terminal-frame" aria-label="Captured hre-verify v0.2.0 CLI output">
-        <div class="terminal-head">
-          <span>hre-verify v0.2.0 (real captured output)</span>
-          <span>0 LLM calls</span>
+
+      <div class="console-card" aria-label="Interactive hre-verify v0.2.0 CLI output examples">
+        <div class="console-tabs" role="tablist" aria-label="Captured CLI scenarios">
+          <button type="button" class="console-tab" role="tab" id="sc-tab-proc" aria-selected="true" aria-controls="sc-panel">Procurement</button>
+          <button type="button" class="console-tab" role="tab" id="sc-tab-gate" aria-selected="false" aria-controls="sc-panel">Agent Gate</button>
+          <button type="button" class="console-tab" role="tab" id="sc-tab-loto" aria-selected="false" aria-controls="sc-panel">Plant LOTO</button>
         </div>
-        <pre><code>$ hre-verify verify -i examples/procurement_approval.json
+        <div class="console-bar">
+          <span id="sc-status-wrap"><span class="badge fail-dark" id="sc-badge">CONTRADICTION</span> <span id="sc-label">hre-verify v0.2.0 | exit 1</span></span>
+          <button type="button" class="console-copy" id="sc-copy">Copy CLI</button>
+        </div>
+        <pre id="sc-panel" role="tabpanel" aria-labelledby="sc-tab-proc"><code id="sc-code"><span class="tk-cmd">$ hre-verify verify -i examples/procurement_approval.json</span>
 {
-  "verdict": "CONTRADICTION",
-  "flags": ["CONTRADICTION", "NORM_CONFLICT"],
-  "truth": {
-    "values": {
-      "vendor_quote_matches_po": "BOTH(contradiction)",
-      "budget_over_limit": "TRUE"
+  <span class="tk-key">"verdict"</span>: <span class="tk-bad">"CONTRADICTION"</span>,
+  <span class="tk-key">"flags"</span>: [<span class="tk-warn">"CONTRADICTION"</span>, <span class="tk-warn">"NORM_CONFLICT"</span>],
+  <span class="tk-key">"truth"</span>: {
+    <span class="tk-key">"values"</span>: {
+      <span class="tk-key">"vendor_quote_matches_po"</span>: <span class="tk-bad">"BOTH(contradiction)"</span>,
+      <span class="tk-key">"budget_over_limit"</span>: <span class="tk-str">"TRUE"</span>
     }
   },
-  "deontic": {
-    "status": { "release_po_4821": "CONFLICT" },
-    "conflicts": ["release_po_4821"]
+  <span class="tk-key">"deontic"</span>: {
+    <span class="tk-key">"status"</span>: { <span class="tk-key">"release_po_4821"</span>: <span class="tk-bad">"CONFLICT"</span> },
+    <span class="tk-key">"conflicts"</span>: [<span class="tk-warn">"release_po_4821"</span>]
   },
-  "engine_version": "0.2.0",
-  "llm_calls": 0,
-  "receipt_sha256": "73304ea264c119b70e9b6c80bce6ead82f..."
+  <span class="tk-key">"engine_version"</span>: <span class="tk-str">"0.2.0"</span>,
+  <span class="tk-key">"llm_calls"</span>: <span class="tk-num">0</span>,
+  <span class="tk-key">"receipt_sha256"</span>: <span class="tk-str">"73304ea264c119b70e9b6c80bce6ead82f..."</span>
 }</code></pre>
+        <div class="console-foot">
+          <span id="sc-caption">Captured output from zero-dependency stdlib Python</span>
+          <a href="diagnostic.html">Edit in sandbox</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="spec-strip" aria-label="Verified benchmark and operating figures">
+      <div class="spec-cell">
+        <span class="spec-val amber">50/50 (100%)</span>
+        <span class="spec-lbl">Deterministic accuracy at 0.41 ms median</span>
+      </div>
+      <div class="spec-cell">
+        <span class="spec-val">$1.2M vs $2.5M</span>
+        <span class="spec-lbl">Self-performed build (52% under budget)</span>
+      </div>
+      <div class="spec-cell">
+        <span class="spec-val">53,867</span>
+        <span class="spec-lbl">Logged live autonomous agent sessions</span>
+      </div>
+      <div class="spec-cell">
+        <span class="spec-val">60+ facilities</span>
+        <span class="spec-lbl">Controls and SOP work across 8 countries</span>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band alt" id="software">
+<section class="band white" id="software">
   <div class="wrap">
-    <h2>How deterministic verification fits beside an AI agent</h2>
-    <p>Language models summarize text well, yet they routinely flatten conflicting records, break strict JSON contracts, or report done after running only local unit tests. Placing a deterministic check outside the model forces every release or policy action to carry verifiable evidence.</p>
+    <div class="section-head">
+      <h2>How deterministic verification fits beside an AI agent</h2>
+      <p>Language models summarize text well, yet they routinely flatten conflicting records, break strict JSON contracts, or report done after running only local unit tests. Placing a deterministic check outside the model forces every release or policy action to carry verifiable evidence.</p>
+    </div>
 
     <figure class="artifact">
-      <svg viewBox="0 0 920 210" role="img" aria-label="Architecture diagram showing AI agent output checked by hre-verify before live action">
+      <svg viewBox="0 0 960 220" role="img" aria-label="Architecture diagram showing AI agent output checked by hre-verify before live action">
         <defs>
-          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+          <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#7dd3fc"/>
+          </marker>
+          <marker id="arr-pass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80"/>
+          </marker>
+          <marker id="arr-fail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
           </marker>
         </defs>
-        <rect x="20" y="55" width="175" height="90" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
-        <text x="107" y="92" text-anchor="middle" font-family="Bahnschrift, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Sources and Tools</text>
-        <text x="107" y="114" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" fill="#475569">ERP, PLC tags, HTTP,</text>
-        <text x="107" y="130" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" fill="#475569">emails, policy JSON</text>
+        <rect x="20" y="60" width="185" height="96" rx="10" fill="#132036" stroke="#304569" stroke-width="1.5"/>
+        <text x="112" y="98" text-anchor="middle" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="14.5" font-weight="700" fill="#f8fafc">Sources and Tools</text>
+        <text x="112" y="121" text-anchor="middle" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12" fill="#a8b8d0">ERP, PLC tags, HTTP,</text>
+        <text x="112" y="138" text-anchor="middle" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12" fill="#a8b8d0">emails, policy JSON</text>
 
-        <line x1="195" y1="100" x2="245" y2="100" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="205" y1="108" x2="252" y2="108" stroke="#7dd3fc" stroke-width="2" marker-end="url(#arr-slate)"/>
 
-        <rect x="247" y="55" width="165" height="90" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-        <text x="329" y="92" text-anchor="middle" font-family="Bahnschrift, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#0f172a">AI Agent Draft</text>
-        <text x="329" y="114" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" fill="#475569">Extracts claims and</text>
-        <text x="329" y="130" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" fill="#475569">proposes an action</text>
+        <rect x="256" y="60" width="175" height="96" rx="10" fill="#132036" stroke="#304569" stroke-width="1.5"/>
+        <text x="343" y="98" text-anchor="middle" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="14.5" font-weight="700" fill="#f8fafc">AI Agent Draft</text>
+        <text x="343" y="121" text-anchor="middle" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12" fill="#a8b8d0">Extracts claims and</text>
+        <text x="343" y="138" text-anchor="middle" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12" fill="#a8b8d0">proposes an action</text>
 
-        <line x1="412" y1="100" x2="462" y2="100" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="431" y1="108" x2="478" y2="108" stroke="#7dd3fc" stroke-width="2" marker-end="url(#arr-slate)"/>
 
-        <rect x="464" y="30" width="215" height="140" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-        <text x="571" y="64" text-anchor="middle" font-family="Bahnschrift, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1e40af">hre-verify v0.2.0</text>
-        <text x="571" y="88" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace" font-size="11.5" fill="#0f172a">verify: contradictions &amp; norms</text>
-        <text x="571" y="108" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace" font-size="11.5" fill="#0f172a">gate: proxy vs live target</text>
-        <text x="571" y="128" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace" font-size="11.5" fill="#0f172a">0 LLM calls | stdlib Python</text>
-        <text x="571" y="150" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#475569">Canonical SHA-256 receipt</text>
+        <rect x="482" y="34" width="232" height="148" rx="10" fill="#192942" stroke="#f59e0b" stroke-width="2"/>
+        <text x="598" y="68" text-anchor="middle" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#fbbf24">hre-verify v0.2.0</text>
+        <text x="598" y="95" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="11.5" fill="#f8fafc">verify: contradictions &amp; norms</text>
+        <text x="598" y="117" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="11.5" fill="#f8fafc">gate: proxy vs live target</text>
+        <text x="598" y="139" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="11.5" fill="#93c5fd">0 LLM calls | stdlib Python</text>
+        <text x="598" y="162" text-anchor="middle" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="11.5" fill="#a8b8d0">Canonical SHA-256 receipt</text>
 
-        <line x1="679" y1="78" x2="729" y2="62" stroke="#15803d" stroke-width="2" marker-end="url(#arr)"/>
-        <line x1="679" y1="124" x2="729" y2="140" stroke="#b91c1c" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="714" y1="84" x2="762" y2="68" stroke="#4ade80" stroke-width="2" marker-end="url(#arr-pass)"/>
+        <line x1="714" y1="132" x2="762" y2="148" stroke="#f87171" stroke-width="2" marker-end="url(#arr-fail)"/>
 
-        <rect x="731" y="30" width="168" height="60" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
-        <text x="815" y="57" text-anchor="middle" font-family="Bahnschrift, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#15803d">PASS + Receipt</text>
-        <text x="815" y="75" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#0f172a">Action may proceed</text>
+        <rect x="766" y="34" width="174" height="66" rx="8" fill="#0d241b" stroke="#4ade80" stroke-width="1.5"/>
+        <text x="853" y="63" text-anchor="middle" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#4ade80">PASS + Receipt</text>
+        <text x="853" y="83" text-anchor="middle" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12" fill="#e2e8f0">Action may proceed</text>
 
-        <rect x="731" y="112" width="168" height="60" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
-        <text x="815" y="139" text-anchor="middle" font-family="Bahnschrift, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#b91c1c">BLOCKED (Exit 1)</text>
-        <text x="815" y="157" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#0f172a">Missing proof or conflict</text>
+        <rect x="766" y="116" width="174" height="66" rx="8" fill="#291216" stroke="#f87171" stroke-width="1.5"/>
+        <text x="853" y="145" text-anchor="middle" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#f87171">BLOCKED (Exit 1)</text>
+        <text x="853" y="165" text-anchor="middle" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12" fill="#e2e8f0">Missing proof or conflict</text>
       </svg>
       <figcaption>Figure 1. Separation between probabilistic model output and deterministic verification in <code>hre-verify</code> v0.2.0. Rules live in editable JSON files outside the prompt.</figcaption>
     </figure>
 
-    <div class="two-col" style="margin-top:1.75rem">
-      <div class="panel">
+    <div class="two-col" style="margin-top:2rem">
+      <div class="panel-dark">
         <h3>Try your own rules in the browser</h3>
         <p>The interactive Policy Sandbox runs directly in your browser with editable claims, norms, priority rules, and agent completion checks. Load a preset or start blank, run verification, and export ready-to-run JSON for the CLI.</p>
-        <p><a class="btn primary btn-sm" href="diagnostic.html">Launch Policy Sandbox</a></p>
+        <div class="actions" style="margin-top:1.1rem">
+          <a class="btn amber btn-sm" href="diagnostic.html">Launch Policy Sandbox</a>
+        </div>
       </div>
-      <div class="panel muted">
+      <div class="panel-elev">
         <h3>50-case empirical benchmark</h3>
         <p>We publish strict machine-contract accuracy and format-adjusted semantic accuracy from the exact same saved raw responses (SHA-256 <code>11222670...3b65</code>). Reproducible in one command via <code>hre-benchmark --hre-only</code>.</p>
-        <p><a class="btn btn-sm" href="teardowns/agent-verification-01.html">Read full benchmark report</a></p>
+        <div class="actions" style="margin-top:1.1rem">
+          <a class="btn primary btn-sm" href="teardowns/agent-verification-01.html">Read full benchmark report</a>
+        </div>
       </div>
     </div>
 
-    <figure class="artifact">
-      <svg viewBox="0 0 920 225" role="img" aria-label="Horizontal bar chart comparing strict and format-adjusted accuracy across hre-verify and two hosted LLM arms">
-        <text x="20" y="28" font-family="Bahnschrift, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#0f172a">50-Case Formal Verification Benchmark (Strict Contract vs Format-Adjusted)</text>
-        <rect x="650" y="15" width="12" height="12" rx="2" fill="#1d4ed8"/>
-        <text x="668" y="26" font-family="Segoe UI, sans-serif" font-size="12" fill="#0f172a">Strict JSON contract</text>
-        <rect x="795" y="15" width="12" height="12" rx="2" fill="#93c5fd"/>
-        <text x="813" y="26" font-family="Segoe UI, sans-serif" font-size="12" fill="#0f172a">Format-adjusted</text>
+    <figure class="artifact" style="margin-top:2rem">
+      <svg viewBox="0 0 960 250" role="img" aria-label="Horizontal bar chart comparing strict and format-adjusted accuracy across hre-verify and two hosted LLM arms">
+        <text x="24" y="30" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#f8fafc">50-Case Formal Verification Benchmark (Strict Contract vs Format-Adjusted)</text>
+        <rect x="655" y="17" width="12" height="12" rx="2" fill="#f59e0b"/>
+        <text x="674" y="28" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12" fill="#e2e8f0">Strict JSON contract</text>
+        <rect x="815" y="17" width="12" height="12" rx="2" fill="#38bdf8"/>
+        <text x="834" y="28" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12" fill="#e2e8f0">Format-adjusted</text>
 
-        <text x="20" y="72" font-family="Cascadia Mono, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0f172a">hre_deterministic</text>
-        <rect x="215" y="54" width="520" height="16" rx="3" fill="#1d4ed8"/>
-        <text x="745" y="67" font-family="Cascadia Mono, Consolas, monospace" font-size="11.5" fill="#0f172a">50/50 (100%) | 0.41 ms</text>
-        <rect x="215" y="73" width="520" height="16" rx="3" fill="#93c5fd"/>
-        <text x="745" y="86" font-family="Cascadia Mono, Consolas, monospace" font-size="11.5" fill="#475569">50/50 (100%) | 0 LLM calls</text>
+        <line x1="220" y1="48" x2="220" y2="218" stroke="#233554" stroke-width="1"/>
+        <line x1="350" y1="48" x2="350" y2="218" stroke="#1e2d48" stroke-dasharray="3 4" stroke-width="1"/>
+        <line x1="480" y1="48" x2="480" y2="218" stroke="#1e2d48" stroke-dasharray="3 4" stroke-width="1"/>
+        <line x1="610" y1="48" x2="610" y2="218" stroke="#1e2d48" stroke-dasharray="3 4" stroke-width="1"/>
+        <line x1="740" y1="48" x2="740" y2="218" stroke="#233554" stroke-width="1"/>
+        <text x="220" y="236" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" fill="#a8b8d0">0%</text>
+        <text x="350" y="236" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" fill="#a8b8d0">25%</text>
+        <text x="480" y="236" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" fill="#a8b8d0">50%</text>
+        <text x="610" y="236" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" fill="#a8b8d0">75%</text>
+        <text x="740" y="236" text-anchor="middle" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" fill="#a8b8d0">100%</text>
 
-        <text x="20" y="128" font-family="Cascadia Mono, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0f172a">Hosted LLM Arm A</text>
-        <rect x="215" y="110" width="385" height="16" rx="3" fill="#1d4ed8"/>
-        <text x="610" y="123" font-family="Cascadia Mono, Consolas, monospace" font-size="11.5" fill="#0f172a">37/50 (74%) | 3,827 ms</text>
-        <rect x="215" y="129" width="458" height="16" rx="3" fill="#93c5fd"/>
-        <text x="683" y="142" font-family="Cascadia Mono, Consolas, monospace" font-size="11.5" fill="#475569">44/50 (88%) | 6 logic errors</text>
+        <text x="24" y="80" font-family="IBM Plex Mono, Consolas, monospace" font-size="12.5" font-weight="600" fill="#fbbf24">hre_deterministic</text>
+        <rect x="220" y="61" width="520" height="17" rx="3" fill="#f59e0b"/>
+        <text x="752" y="74" font-family="IBM Plex Mono, Consolas, monospace" font-size="11.5" fill="#f8fafc">50/50 (100%) | 0.41 ms</text>
+        <rect x="220" y="82" width="520" height="17" rx="3" fill="#38bdf8"/>
+        <text x="752" y="95" font-family="IBM Plex Mono, Consolas, monospace" font-size="11.5" fill="#a8b8d0">50/50 (100%) | 0 LLM calls</text>
 
-        <text x="20" y="184" font-family="Cascadia Mono, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0f172a">Hosted LLM Arm B</text>
-        <rect x="215" y="166" width="395" height="16" rx="3" fill="#1d4ed8"/>
-        <text x="620" y="179" font-family="Cascadia Mono, Consolas, monospace" font-size="11.5" fill="#0f172a">38/50 (76%) | 11,961 ms</text>
-        <rect x="215" y="185" width="499" height="16" rx="3" fill="#93c5fd"/>
-        <text x="724" y="198" font-family="Cascadia Mono, Consolas, monospace" font-size="11.5" fill="#475569">48/50 (96%) | 1 logic + 1 mod miss</text>
+        <text x="24" y="138" font-family="IBM Plex Mono, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f8fafc">Hosted LLM Arm A</text>
+        <rect x="220" y="119" width="385" height="17" rx="3" fill="#f59e0b"/>
+        <text x="617" y="132" font-family="IBM Plex Mono, Consolas, monospace" font-size="11.5" fill="#f8fafc">37/50 (74%) | 3,827 ms</text>
+        <rect x="220" y="140" width="458" height="17" rx="3" fill="#38bdf8"/>
+        <text x="690" y="153" font-family="IBM Plex Mono, Consolas, monospace" font-size="11.5" fill="#a8b8d0">44/50 (88%) | 6 logic errors</text>
+
+        <text x="24" y="196" font-family="IBM Plex Mono, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f8fafc">Hosted LLM Arm B</text>
+        <rect x="220" y="177" width="395" height="17" rx="3" fill="#f59e0b"/>
+        <text x="627" y="190" font-family="IBM Plex Mono, Consolas, monospace" font-size="11.5" fill="#f8fafc">38/50 (76%) | 11,961 ms</text>
+        <rect x="220" y="198" width="499" height="17" rx="3" fill="#38bdf8"/>
+        <text x="731" y="211" font-family="IBM Plex Mono, Consolas, monospace" font-size="11.5" fill="#a8b8d0">48/50 (96%) | 1 logic + 1 mod miss</text>
       </svg>
       <figcaption>Figure 2. Recorded Wave 2 benchmark results (<code>results_sha256: 11222670...3b65</code>). Strict JSON contract failures reached 24% to 26% on hosted arms because prompts omitted exact enum tokens for 12 cases, so both strict and semantic counts are reported honestly.</figcaption>
     </figure>
@@ -178,131 +234,150 @@
 
 <section class="band" id="record">
   <div class="wrap">
-    <h2>Documented operating record</h2>
-    <p>Every engagement figure below comes from Matt Couch's operational and controls history across manufacturing plants and automated software workflows. Confidential client names are withheld.</p>
-    <div class="table-scroll">
-      <table class="data">
-        <thead>
-          <tr>
-            <th>Project / System</th>
-            <th>Observed Result</th>
-            <th>Scope and Systems</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Multi-owner build ($25M)</td>
-            <td>$5M to $10M in misdirected capital identified and redirected</td>
-            <td>Independent operational authority across competing owner groups through completion</td>
-          </tr>
-          <tr>
-            <td>Old Gregg Brewing</td>
-            <td>$1.2M actual vs $2.5M projection (52% under budget)</td>
-            <td>Self-performed Allen-Bradley CompactLogix and PanelView PLC/HMI controls with zero outside integrator</td>
-          </tr>
-          <tr>
-            <td>Victory Brewing</td>
-            <td>65,000 to 150,000+ bbl/yr, cost down $10/bbl, zero stockouts</td>
-            <td>Director of production operations across three 24/7 plants and 50 to 60 staff on Siemens and Rockwell</td>
-          </tr>
-          <tr>
-            <td>Lazarus Brewing</td>
-            <td>$2.75M greenfield to production in 8 months, on budget</td>
-            <td>Mechanical, electrical, refrigeration, Siemens automation, and documented handoff procedures</td>
-          </tr>
-          <tr>
-            <td>International &amp; compliance work</td>
-            <td>60+ facility engagements across 8 countries</td>
-            <td>CODESYS 3.5, IFM IO-Link, ISA-88 batch methodology, FDA 21 CFR Part 113 aseptic SOP/GMP lead</td>
-          </tr>
-          <tr>
-            <td>Autonomous AI operations</td>
-            <td>53,867 logged live agent sessions</td>
-            <td>Production failure taxonomy built directly into open-source <code>hre-verify</code> v0.2.0</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="section-head">
+      <h2>Documented operating record</h2>
+      <p>Every engagement figure below comes from Matt Couch's operational and controls history across manufacturing plants and automated software workflows. Confidential client names are withheld.</p>
+    </div>
+    <div class="table-card">
+      <div class="table-scroll">
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Project / System</th>
+              <th>Observed Result</th>
+              <th>Scope and Systems</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Multi-owner build ($25M)</td>
+              <td class="metric-cell">$5M to $10M in misdirected capital identified and redirected</td>
+              <td>Independent operational authority across competing owner groups through completion</td>
+            </tr>
+            <tr>
+              <td>Old Gregg Brewing</td>
+              <td class="metric-cell">$1.2M actual vs $2.5M projection (52% under budget)</td>
+              <td>Self-performed Allen-Bradley CompactLogix and PanelView PLC/HMI controls with zero outside integrator</td>
+            </tr>
+            <tr>
+              <td>Victory Brewing</td>
+              <td class="metric-cell">65,000 to 150,000+ bbl/yr, cost down $10/bbl, zero stockouts</td>
+              <td>Director of production operations across three 24/7 plants and 50 to 60 staff on Siemens and Rockwell</td>
+            </tr>
+            <tr>
+              <td>Lazarus Brewing</td>
+              <td class="metric-cell">$2.75M greenfield to production in 8 months, on budget</td>
+              <td>Mechanical, electrical, refrigeration, Siemens automation, and documented handoff procedures</td>
+            </tr>
+            <tr>
+              <td>International &amp; compliance work</td>
+              <td class="metric-cell">60+ facility engagements across 8 countries</td>
+              <td>CODESYS 3.5, IFM IO-Link, ISA-88 batch methodology, FDA 21 CFR Part 113 aseptic SOP/GMP lead</td>
+            </tr>
+            <tr>
+              <td>Autonomous AI operations</td>
+              <td class="metric-cell">53,867 logged live agent sessions</td>
+              <td>Production failure taxonomy built directly into open-source <code>hre-verify</code> v0.2.0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="band alt" id="practice">
+<section class="band dark" id="practice">
   <div class="wrap">
-    <h2>Commercial services</h2>
+    <div class="section-head">
+      <h2>Commercial services</h2>
+      <p>Direct technical audits and hands-on post-audit leadership for industrial sites and stalled software pilots.</p>
+    </div>
     <div class="two-col">
-      <div class="panel">
+      <div class="service-card">
         <h3>30-Day Plant and AI Reality Audit</h3>
-        <p><span class="badge info">Fixed fee $15,000 to $25,000</span></p>
+        <span class="service-price">Fixed fee $15,000 to $25,000</span>
         <p>On-site facility and controls review paired with live observed-output testing on active AI pilots. Deliverables: capex and PLC/HMI bottleneck findings, keep/reshape/kill verdict per AI workflow, and a dated 90-day execution ledger with named owners.</p>
       </div>
-      <div class="panel">
+      <div class="service-card retainer">
         <h3>Fractional COO and Systems Architecture</h3>
-        <p><span class="badge info">$10,000 to $30,000/mo | 8-20+ hrs/wk</span></p>
+        <span class="service-price">$10,000 to $30,000/mo | 8-20+ hrs/wk</span>
         <p>Hands-on post-audit leadership for PE operating partners, portfolio CEOs, and plant directors. Covers vendor accountability, controls execution, plant SOP discipline, and deterministic checks around deployed software and AI automation.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="proof">
+<section class="band white" id="proof">
   <div class="wrap">
-    <h2>Downloadable documents</h2>
-    <p>Concise PDF summaries formatted for operating partners, plant directors, and engineering leads.</p>
+    <div class="section-head">
+      <h2>Downloadable documents</h2>
+      <p>Concise PDF summaries formatted for operating partners, plant directors, and engineering leads.</p>
+    </div>
     <ul class="doc-list">
       <li>
-        <div>
-          <h3>Master Operator and AI Receipts Sheet</h3>
-          <p>1-page summary of plant capital outcomes, controls platforms, and the 50-case verification benchmark.</p>
+        <div class="doc-lead">
+          <span class="doc-tag">1P PDF</span>
+          <div>
+            <h3>Master Operator and AI Receipts Sheet</h3>
+            <p>1-page summary of plant capital outcomes, controls platforms, and the 50-case verification benchmark.</p>
+          </div>
         </div>
-        <a class="btn btn-sm" href="docs/Cincinnatus_Master_Operator_and_AI_Receipts_Sheet.pdf">Download PDF (1p)</a>
+        <a class="btn primary btn-sm" href="docs/Cincinnatus_Master_Operator_and_AI_Receipts_Sheet.pdf">Download PDF (1p)</a>
       </li>
       <li>
-        <div>
-          <h3>Technical Report: Agent Verification</h3>
-          <p>2-page breakdown of five recurring failure modes from 53,867 sessions and the strict vs semantic benchmark.</p>
+        <div class="doc-lead">
+          <span class="doc-tag">2P PDF</span>
+          <div>
+            <h3>Technical Report: Agent Verification</h3>
+            <p>2-page breakdown of five recurring failure modes from 53,867 sessions and the strict vs semantic benchmark.</p>
+          </div>
         </div>
-        <a class="btn btn-sm" href="docs/Cincinnatus_Forensic_Teardown_01_Agent_Verification.pdf">Download PDF (2p)</a>
+        <a class="btn primary btn-sm" href="docs/Cincinnatus_Forensic_Teardown_01_Agent_Verification.pdf">Download PDF (2p)</a>
       </li>
       <li>
-        <div>
-          <h3>30-Day Plant and AI Audit Offer</h3>
-          <p>2-page commercial scope, weekly operating schedule, boundaries, and post-audit retainer terms.</p>
+        <div class="doc-lead">
+          <span class="doc-tag">2P PDF</span>
+          <div>
+            <h3>30-Day Plant and AI Audit Offer</h3>
+            <p>2-page commercial scope, weekly operating schedule, boundaries, and post-audit retainer terms.</p>
+          </div>
         </div>
-        <a class="btn btn-sm" href="docs/Cincinnatus_30_Day_Plant_and_AI_Reality_Audit_Offer.pdf">Download PDF (2p)</a>
+        <a class="btn primary btn-sm" href="docs/Cincinnatus_30_Day_Plant_and_AI_Reality_Audit_Offer.pdf">Download PDF (2p)</a>
       </li>
     </ul>
   </div>
 </section>
 
-<section class="band alt" id="about">
+<section class="band" id="about">
   <div class="wrap">
-    <h2>About Matt Couch</h2>
-    <div class="two-col">
+    <div class="split-about">
       <div>
+        <h2>About Matt Couch</h2>
         <p>Founder and Principal Systems Architect of Cincinnatus Management LLC in Austin, Texas. Previously equity partner and director of operations at Old Gregg Brewing, co-founder of Lazarus Brewing, and director of production operations at Victory Brewing.</p>
         <p>B.A. in Classical and Ancient Mediterranean Studies from Penn State; reads Attic Greek. The firm name references Cincinnatus, who resolved a crisis and returned to running operations without creating permanent overhead.</p>
       </div>
-      <div class="panel">
+      <div class="panel-dark">
         <h3>Related open-source tools</h3>
-        <ul style="margin:0;padding-left:1.25rem">
+        <ul class="repo-list">
           <li><a href="https://github.com/cincinnatus-management/hre-verify">hre-verify v0.2.0</a>: zero-dependency Python verification CLI, policy gate, and MCP server.</li>
           <li><a href="https://github.com/sofakingmc0804/PLC-Diagnostic-Agent">PLC-Diagnostic-Agent</a>: EtherNet/IP CompactLogix diagnostic CLI with offline simulator and customizable scaling profiles.</li>
           <li><a href="https://github.com/sofakingmc0804/local-drive-mcp">local-drive-mcp</a>: Streamable HTTP MCP server with root sandboxing and optional bearer auth.</li>
+          <li><a href="https://github.com/sofakingmc0804/LLM-IDE-Project">LLM-IDE-Project</a>: non-simulatable Referee engine, OpenAPI schemas, and HMAC-signed audit log.</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="contact">
+<section class="band dark" id="contact">
   <div class="wrap">
     <h2>Contact</h2>
     <p>Send a short note describing the facility, capital schedule, or AI workflow you want reviewed. Expect a direct technical read on what to inspect first.</p>
     <div class="actions">
-      <a class="btn primary" href="mailto:info@cincinnatusmanagement.com">Email Matt Couch</a>
-      <a class="btn" href="tel:+18143860413">Call (814) 386-0413</a>
+      <a class="btn amber" href="mailto:info@cincinnatusmanagement.com">Email Matt Couch</a>
+      <a class="btn ghost-dark" href="tel:+18143860413">Call (814) 386-0413</a>
     </div>
-    <p style="margin-top:1.1rem;font-size:0.9375rem;color:var(--ink-muted)">
+    <p style="margin-top:1.35rem;font-size:0.9375rem;color:var(--ink-inv-muted)">
       <a href="mailto:info@cincinnatusmanagement.com">info@cincinnatusmanagement.com</a> |
       <a href="tel:+18143860413">(814) 386-0413</a> |
       <a href="https://www.linkedin.com/in/matt-couch-4657163b/">LinkedIn</a> |
@@ -319,5 +394,112 @@
     <p><a href="diagnostic.html">Policy Sandbox</a> | <a href="teardowns/index.html">Reports</a> | <a href="https://github.com/cincinnatus-management/hre-verify">hre-verify</a> | <a href="mailto:info@cincinnatusmanagement.com">Email</a></p>
   </div>
 </footer>
+
+<script>
+"use strict";
+(function () {
+  var SCENARIOS = {
+    proc: {
+      tabId: "sc-tab-proc",
+      badgeCls: "badge fail-dark",
+      badgeText: "CONTRADICTION",
+      meta: "hre-verify v0.2.0 | exit 1",
+      caption: "Captured output from zero-dependency stdlib Python",
+      cmd: "hre-verify verify -i examples/procurement_approval.json",
+      html:
+        '<span class="tk-cmd">$ hre-verify verify -i examples/procurement_approval.json</span>\n{\n' +
+        '  <span class="tk-key">"verdict"</span>: <span class="tk-bad">"CONTRADICTION"</span>,\n' +
+        '  <span class="tk-key">"flags"</span>: [<span class="tk-warn">"CONTRADICTION"</span>, <span class="tk-warn">"NORM_CONFLICT"</span>],\n' +
+        '  <span class="tk-key">"truth"</span>: {\n' +
+        '    <span class="tk-key">"values"</span>: {\n' +
+        '      <span class="tk-key">"vendor_quote_matches_po"</span>: <span class="tk-bad">"BOTH(contradiction)"</span>,\n' +
+        '      <span class="tk-key">"budget_over_limit"</span>: <span class="tk-str">"TRUE"</span>\n    }\n  },\n' +
+        '  <span class="tk-key">"deontic"</span>: {\n' +
+        '    <span class="tk-key">"status"</span>: { <span class="tk-key">"release_po_4821"</span>: <span class="tk-bad">"CONFLICT"</span> },\n' +
+        '    <span class="tk-key">"conflicts"</span>: [<span class="tk-warn">"release_po_4821"</span>]\n  },\n' +
+        '  <span class="tk-key">"engine_version"</span>: <span class="tk-str">"0.2.0"</span>,\n' +
+        '  <span class="tk-key">"llm_calls"</span>: <span class="tk-num">0</span>,\n' +
+        '  <span class="tk-key">"receipt_sha256"</span>: <span class="tk-str">"73304ea264c119b70e9b6c80bce6ead82f..."</span>\n}'
+    },
+    gate: {
+      tabId: "sc-tab-gate",
+      badgeCls: "badge fail-dark",
+      badgeText: "BLOCKED",
+      meta: "hre-verify gate --strict | exit 1",
+      caption: "Unit test passed, yet live URL was never fetched",
+      cmd: "hre-verify gate -i examples/agent_completion_gate.json --strict",
+      html:
+        '<span class="tk-cmd">$ hre-verify gate -i examples/agent_completion_gate.json --strict</span>\n{\n' +
+        '  <span class="tk-key">"verdict"</span>: <span class="tk-bad">"BLOCKED"</span>,\n' +
+        '  <span class="tk-key">"may_stop"</span>: <span class="tk-bad">false</span>,\n' +
+        '  <span class="tk-key">"open"</span>: [\n    {\n' +
+        '      <span class="tk-key">"kind"</span>: <span class="tk-str">"live"</span>,\n' +
+        '      <span class="tk-key">"surface"</span>: <span class="tk-str">"web"</span>,\n' +
+        '      <span class="tk-key">"target"</span>: <span class="tk-warn">"https://shop.example.com/checkout"</span>,\n' +
+        '      <span class="tk-key">"needs"</span>: <span class="tk-str">"load the page itself (browser or HTTP fetch)"</span>\n    }\n  ],\n' +
+        '  <span class="tk-key">"engine_version"</span>: <span class="tk-str">"0.2.0"</span>,\n' +
+        '  <span class="tk-key">"llm_calls"</span>: <span class="tk-num">0</span>,\n' +
+        '  <span class="tk-key">"receipt_sha256"</span>: <span class="tk-str">"9be3920e3cfc3e63a2b3a030dc51b152ff..."</span>\n}'
+    },
+    loto: {
+      tabId: "sc-tab-loto",
+      badgeCls: "badge warn-dark",
+      badgeText: "LOCKOUT HELD",
+      meta: "defeasible priority 10 > 1 | exit 1",
+      caption: "CMMS lockout overrides default start permission",
+      cmd: "hre-verify verify -i examples/plant_interlock_safety.json",
+      html:
+        '<span class="tk-cmd">$ hre-verify verify -i examples/plant_interlock_safety.json</span>\n{\n' +
+        '  <span class="tk-key">"verdict"</span>: <span class="tk-bad">"CONTRADICTION"</span>,\n' +
+        '  <span class="tk-key">"truth"</span>: {\n' +
+        '    <span class="tk-key">"values"</span>: {\n' +
+        '      <span class="tk-key">"discharge_pressure_ok"</span>: <span class="tk-bad">"BOTH(contradiction)"</span>,\n' +
+        '      <span class="tk-key">"maintenance_lockout"</span>: <span class="tk-str">"TRUE"</span>\n    }\n  },\n' +
+        '  <span class="tk-key">"defeasible"</span>: {\n' +
+        '    <span class="tk-key">"winning_rule"</span>: <span class="tk-warn">"loto_override (priority 10)"</span>,\n' +
+        '    <span class="tk-key">"conclusion"</span>: <span class="tk-bad">"NOT safe_to_start"</span>\n  },\n' +
+        '  <span class="tk-key">"engine_version"</span>: <span class="tk-str">"0.2.0"</span>,\n' +
+        '  <span class="tk-key">"llm_calls"</span>: <span class="tk-num">0</span>\n}'
+    }
+  };
+
+  var currentKey = "proc";
+  var badge = document.getElementById("sc-badge");
+  var meta = document.getElementById("sc-label");
+  var code = document.getElementById("sc-code");
+  var caption = document.getElementById("sc-caption");
+  var panel = document.getElementById("sc-panel");
+  var copyBtn = document.getElementById("sc-copy");
+
+  function selectScenario(key) {
+    currentKey = key;
+    var s = SCENARIOS[key];
+    Object.keys(SCENARIOS).forEach(function (k) {
+      document.getElementById(SCENARIOS[k].tabId).setAttribute("aria-selected", String(k === key));
+    });
+    badge.className = s.badgeCls;
+    badge.textContent = s.badgeText;
+    meta.textContent = s.meta;
+    caption.textContent = s.caption;
+    panel.setAttribute("aria-labelledby", s.tabId);
+    code.innerHTML = s.html;
+    copyBtn.textContent = "Copy CLI";
+  }
+
+  document.getElementById("sc-tab-proc").addEventListener("click", function () { selectScenario("proc"); });
+  document.getElementById("sc-tab-gate").addEventListener("click", function () { selectScenario("gate"); });
+  document.getElementById("sc-tab-loto").addEventListener("click", function () { selectScenario("loto"); });
+  copyBtn.addEventListener("click", function () {
+    var cmd = SCENARIOS[currentKey].cmd;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(cmd).then(function () {
+        copyBtn.textContent = "Copied";
+      }).catch(function () {
+        copyBtn.textContent = "Copy failed";
+      });
+    }
+  });
+})();
+</script>
 </body>
 </html>

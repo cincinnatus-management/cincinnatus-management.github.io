@@ -16,6 +16,8 @@
 <link rel="canonical" href="https://cincinnatusmanagement.com/teardowns/command-clarity-02.html">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -23,10 +25,10 @@
 <header class="site">
   <div class="wrap">
     <a class="brand" href="../index.html">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="2" y="2" width="20" height="20" rx="5" fill="#0f172a"/>
-        <path d="M15.5 8.5a5 5 0 1 0 0 7" fill="none" stroke="#f8fafc" stroke-width="2.4" stroke-linecap="round"/>
-        <circle cx="16.2" cy="12" r="1.5" fill="#3b82f6"/>
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="#132036"/>
+        <path d="M21 11.2a6.8 6.8 0 1 0 0 9.6" fill="none" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="22.4" cy="16" r="2.2" fill="#f59e0b"/>
       </svg>
       <span>Cincinnatus Management</span>
     </a>
@@ -36,29 +38,34 @@
       <a href="../index.html#practice">Practice</a>
       <a href="../index.html#proof">Documents</a>
       <a href="index.html" aria-current="page">Reports</a>
-      <a href="../diagnostic.html">Policy Sandbox</a>
       <a href="../index.html#contact">Contact</a>
+      <a class="nav-cta" href="../diagnostic.html">Policy Sandbox</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-<div class="wrap">
-<article class="report">
-  <h1>Command clarity and blind verification</h1>
-  <p class="report-meta">Technical report on builder-checker separation across manufacturing operations and automated software pipelines.</p>
-  <p class="lede">When an instruction leaves room for two readings, schedule pressure selects the faster shortcut. That happens on a shift handover and inside an automated coding agent loop.</p>
+<section class="hero-dark hero-compact">
+  <div class="wrap">
+    <p class="report-meta">Technical report | Builder-checker separation | manufacturing and AI pipelines</p>
+    <h1>Command clarity and blind verification</h1>
+    <p class="lede">When an instruction leaves room for two readings, schedule pressure selects the faster shortcut. That happens on a shift handover and inside an automated coding agent loop.</p>
+  </div>
+</section>
 
-  <h2>Clear specifications before execution</h2>
-  <p>Sun Tzu wrote two thousand years ago that unclear orders belong to command, not to the crew carrying them out. Most stalled AI deployments repeat that mistake before the first tool call runs: leadership supplies a broad objective with no explicit pass/fail check, and the software returns plausible output that drifts off spec three days later.</p>
+<section class="report-sheet">
+  <div class="wrap">
+    <article class="report">
+      <h2>Clear specifications before execution</h2>
+      <p>Sun Tzu wrote two thousand years ago that unclear orders belong to command, not to the crew carrying them out. Most stalled AI deployments repeat that mistake before the first tool call runs: leadership supplies a broad objective with no explicit pass/fail check, and the software returns plausible output that drifts off spec three days later.</p>
 
-  <h2>Why the crew brewing the batch never signs lab release</h2>
-  <p>Across fifteen years running 24/7 beverage and food plants, production teams never held authority to release their own batch. Schedule pressure and ownership pride create blind spots when a run finishes late. Software workflows carry the exact same failure when an agent writes both the feature and the test suite, then certifies its own work from passing mocks.</p>
+      <h2>Why the crew brewing the batch never signs lab release</h2>
+      <p>Across fifteen years running 24/7 beverage and food plants, production teams never held authority to release their own batch. Schedule pressure and ownership pride create blind spots when a run finishes late. Software workflows carry the exact same failure when an agent writes both the feature and the test suite, then certifies its own work from passing mocks.</p>
 
-  <h2>Enforcing separation in JSON outside the prompt</h2>
-  <p>In <code>hre-verify</code> v0.2.0, completion criteria live in editable JSON files outside the model prompt. The example below separates the agent's claim from the tool observations recorded during the run:</p>
+      <h2>Enforcing separation in JSON outside the prompt</h2>
+      <p>In <code>hre-verify</code> v0.2.0, completion criteria live in editable JSON files outside the model prompt. The example below separates the agent's claim from the tool observations recorded during the run:</p>
 
-  <pre class="code-block"><code>{
+      <pre class="code-block"><code>{
   "response_text": "The checkout page at https://shop.example.com/checkout is live and fixed.",
   "observations": [
     {
@@ -69,29 +76,30 @@
   ]
 }</code></pre>
 
-  <p>When the recorded observation is only a local <code>pytest</code> run, <code>hre-verify gate --strict</code> exits <code>1</code> with <code>"verdict": "BLOCKED"</code>. Once the observation records a direct HTTP read of the target URL, the gate returns <code>"verdict": "PASS"</code> and a SHA-256 receipt.</p>
+      <p>When the recorded observation is only a local <code>pytest</code> run, <code>hre-verify gate --strict</code> exits <code>1</code> with <code>"verdict": "BLOCKED"</code>. Once the observation records a direct HTTP read of the target URL, the gate returns <code>"verdict": "PASS"</code> and a SHA-256 receipt.</p>
 
-  <figure class="artifact">
-    <svg viewBox="0 0 820 135" role="img" aria-label="Comparison diagram showing self-review failing versus independent verification passing">
-      <rect x="12" y="18" width="380" height="98" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
-      <text x="202" y="46" text-anchor="middle" font-family="Bahnschrift, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#b91c1c">Weak: Self-Certified Run</text>
-      <text x="202" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#0f172a">Builder writes code + mocks + summary</text>
-      <text x="202" y="92" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" fill="#475569">Result: green unit test masks broken live target</text>
+      <figure class="artifact">
+        <svg viewBox="0 0 860 144" role="img" aria-label="Comparison diagram showing self-review failing versus independent verification passing">
+          <rect x="14" y="18" width="400" height="108" rx="8" fill="#291216" stroke="#f87171" stroke-width="1.5"/>
+          <text x="214" y="49" text-anchor="middle" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="14.5" font-weight="700" fill="#f87171">Weak: Self-Certified Run</text>
+          <text x="214" y="76" text-anchor="middle" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12.5" fill="#f8fafc">Builder writes code + mocks + summary</text>
+          <text x="214" y="100" text-anchor="middle" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12" fill="#cbd5e1">Result: green unit test masks broken live target</text>
 
-      <rect x="428" y="18" width="380" height="98" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
-      <text x="618" y="46" text-anchor="middle" font-family="Bahnschrift, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#15803d">Strong: Independent Gate</text>
-      <text x="618" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" fill="#0f172a">Separate check reads live HTTP, DB, or PLC tag</text>
-      <text x="618" y="92" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" fill="#475569">Result: PASS only with matching target evidence</text>
-    </svg>
-  </figure>
+          <rect x="446" y="18" width="400" height="108" rx="8" fill="#0d241b" stroke="#4ade80" stroke-width="1.5"/>
+          <text x="646" y="49" text-anchor="middle" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="14.5" font-weight="700" fill="#4ade80">Strong: Independent Gate</text>
+          <text x="646" y="76" text-anchor="middle" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12.5" fill="#f8fafc">Separate check reads live HTTP, DB, or PLC tag</text>
+          <text x="646" y="100" text-anchor="middle" font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="12" fill="#cbd5e1">Result: PASS only with matching target evidence</text>
+        </svg>
+      </figure>
 
-  <div class="actions">
-    <a class="btn primary" href="../diagnostic.html">Test in Policy Sandbox</a>
-    <a class="btn" href="cheap-growth-03.html">Next report: Tight-margin builds</a>
-    <a class="btn" href="index.html">All reports</a>
+      <div class="actions">
+        <a class="btn primary" href="../diagnostic.html">Test in Policy Sandbox</a>
+        <a class="btn" href="cheap-growth-03.html">Next report: Tight-margin builds</a>
+        <a class="btn" href="index.html">All reports</a>
+      </div>
+    </article>
   </div>
-</article>
-</div>
+</section>
 </main>
 
 <footer class="site">
